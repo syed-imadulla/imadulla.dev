@@ -35,6 +35,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,pdf}'],
+        globIgnores: ['**/node_modules/**/*', 'links/**'],   // the Instagram link page must always be fresh
+        navigateFallbackDenylist: [/^\/links/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
