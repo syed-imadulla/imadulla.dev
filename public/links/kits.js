@@ -1,7 +1,7 @@
 window.PAGE = {
  "profile": {
-  "line1": "I test AI tools for students",
-  "line2": "You get the useful ones, free"
+  "line1": "AI tools, dev resources & useful finds",
+  "line2": "Making your developer journey easy"
  },
  "kits": [
   {
