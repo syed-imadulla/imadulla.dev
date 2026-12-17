@@ -7,14 +7,14 @@ window.PAGE = {
   {
    "id": "graph",
    "mine": false,
-   "live": false,
+   "live": true,
    "title": "Graphify",
    "line": "Maps your project so AI reads less",
    "words": [
     "graph",
     "graphify"
    ],
-   "pic": "",
+   "pic": "img/graph-0a833882.webp",
    "steps": [
     "Install it by following the GitHub page",
     "Open your project folder in your AI app and type `/graphify`",
