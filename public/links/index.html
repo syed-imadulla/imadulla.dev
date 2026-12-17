@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <base href="/links/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>@imadulla.dev | Free AI tools for students</title>
+<title>@imadulla.dev | AI tool finder for students</title>
 <meta name="description" content="Every free tool from my Reels, with the steps to set it up.">
-<meta property="og:title" content="@imadulla.dev | Free AI tools for students">
+<meta property="og:title" content="@imadulla.dev | AI tool finder for students">
 <meta property="og:description" content="Every free tool from my Reels, with the steps to set it up.">
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="img/me.webp">
@@ -14,34 +14,37 @@
 <style>
 @font-face{font-family:Bricolage;src:url(bricolage.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Serif;src:url(serif.woff2) format('woff2');font-style:italic;font-display:swap}
-:root{--paper:#F4F1EA;--ink:#1F1A14;--soft:#6B6457;--yellow:#FFE066;--red:#C8232C;--card:#fff;--edge:2px solid var(--ink);--drop:4px 4px 0 #D3CDBF;--ease:cubic-bezier(.2,.7,.3,1)}
+:root{--paper:#F4F1EA;--ink:#1F1A14;--soft:#6B6457;--yellow:#FFE066;--red:#C8232C;--card:#fff;--edge:2px solid var(--ink);--dots:radial-gradient(var(--ink) 1px,transparent 1.2px) 0 0/5px 5px;--ease:cubic-bezier(.2,.7,.3,1)}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(#CFC8B8 1.3px,transparent 1.5px) 50% 0/20px 20px var(--paper);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:480px;margin:0 auto;padding:32px 16px calc(40px + env(safe-area-inset-bottom))}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 h1,h2,h3,.word label,.word input,.word button,.go,.follow,.row b,ol li::before{font-family:Bricolage,system-ui,sans-serif}
 h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-top:16px}
-h2{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:32px 0 12px}
+h2{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:40px 0 12px;display:flex;align-items:center;gap:8px;white-space:nowrap}h2::after{content:"";flex:1;margin-left:4px;border-top:3px dotted var(--ink);opacity:.35}
 em{font:italic 400 1.2em/1 Serif,serif;color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .soft{color:var(--soft)}
+.lift,.list li{position:relative}.lift::before,.list li::before{content:"";position:absolute;inset:7px -7px -7px 7px;border-radius:18px;background:var(--dots)}.lift>*,.list li>*{position:relative}
 .top{text-align:center}
-.me{width:112px;height:112px;border-radius:50%;border:var(--edge);background:var(--yellow);box-shadow:var(--drop);overflow:hidden;margin:0 auto;display:flex;justify-content:center}
+.me{width:112px;height:112px;border-radius:50%;border:var(--edge);background:var(--yellow);overflow:hidden;display:flex;justify-content:center}
+.lift.face{width:112px;margin:0 auto}.lift.face::before{border-radius:50%}
 .me img{width:80px;height:auto;margin-top:8px;align-self:flex-start;transform:scale(1.15);transform-origin:50% 0}
+.top h1,.top p,h2{background:var(--paper)}.top h1,.top p{width:fit-content;margin-inline:auto;padding:0 8px;border-radius:8px}
 .top p{margin-top:4px;font-size:17px}
 .social{display:flex;justify-content:center;gap:12px;margin-top:16px}
 .social a{width:48px;height:48px;display:grid;place-items:center;background:var(--card);border:var(--edge);border-radius:14px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.word{margin-top:24px;padding:16px;background:var(--yellow);border:var(--edge);border-radius:18px;box-shadow:var(--drop)}
+.lift.ask{margin-top:24px}.word{padding:16px;background:var(--yellow);border:var(--edge);border-radius:18px}
 .word label{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .word div{display:flex;gap:8px;margin-top:12px}
 .word input{flex:1;min-width:0;height:48px;padding:0 16px;background:var(--card);border:var(--edge);border-radius:12px;text-transform:uppercase;font-weight:700}
 .word input::placeholder{text-transform:none;color:var(--soft);opacity:1}
 .word button,.go{height:48px;padding:0 20px;border:var(--edge);border-radius:12px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
 .word p{margin-top:8px;font-size:15px}.word p:empty{display:none}
-.list{display:grid;gap:12px;padding:0;list-style:none}
-.row{width:100%;min-height:80px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;text-align:left;background:var(--card);border:var(--edge);border-radius:18px;box-shadow:var(--drop);cursor:pointer}
+.list{display:grid;gap:18px;padding:0;list-style:none}
+.row{width:100%;min-height:80px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;text-align:left;background:var(--card);border:var(--edge);border-radius:18px;cursor:pointer}
 .row>img,.row>i{width:60px;height:60px;border-radius:10px;flex:none;object-fit:cover;border:1px solid #D3CDBF;display:grid;place-items:center;background:var(--paper)}
 .row span{flex:1;min-width:0}.row b{display:block;font-size:18px;line-height:1.2;font-weight:700}.row small{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:var(--soft)}
 .follow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:32px;height:56px;border-radius:16px;font-size:18px;background:var(--ink);color:#fff;font-weight:700}
@@ -50,12 +53,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 @media(hover:hover){.social a:hover,.row:hover{background:var(--yellow)}.word button:hover,.go:hover,.follow:hover{background:#3A332A}.go.alt:hover{background:var(--yellow)}}
 dialog{width:min(480px,100%);max-width:none;max-height:88dvh;margin:auto auto 0;padding:24px 16px calc(24px + env(safe-area-inset-bottom));border:var(--edge);border-bottom:0;border-radius:24px 24px 0 0;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgb(31 26 20/.55)}
-dialog[open]{animation:up .22s var(--ease)}@keyframes up{from{transform:translateY(24px);opacity:0}}
+dialog[open]{animation:up .22s var(--ease)}@keyframes up{from{transform:translateY(24px)}}
 dialog header{display:flex;align-items:flex-start;gap:12px}dialog header div{flex:1}
 dialog h3{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
 .x{width:44px;height:44px;display:grid;place-items:center;background:var(--card);border:var(--edge);border-radius:12px;cursor:pointer}
 ol{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:n}
-ol li{display:flex;gap:12px;counter-increment:n}ol li::before{content:counter(n);width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--yellow);border:var(--edge);font-size:14px;font-weight:700}
+ol li{position:relative;display:flex;gap:12px;counter-increment:n}ol li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:-10px;border-left:2px dotted var(--ink)}ol li::before{content:counter(n);width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--yellow);border:var(--edge);font-size:14px;font-weight:700}
 ol span{padding-top:2px}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--card);border:1px solid #D3CDBF;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
 .note{margin-top:16px;font-size:15px}.goes{display:grid;gap:8px;margin-top:20px}
@@ -67,9 +70,9 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;backgroun
 <body>
 <main>
   <div class="top">
-    <div class="me"><img src="img/me.webp" alt="Cartoon of Imadulla giving a thumbs up" width="80" height="111"></div>
+    <div class="lift face"><div class="me"><img src="img/me.webp" alt="Cartoon of Imadulla giving a thumbs up" width="80" height="111"></div></div>
     <h1>@imadulla.dev</h1>
-    <p class="soft">Free AI tools for students.<br>I test them first.</p>
+    <p class="soft">AI tool finder for students.<br>All free, and I test them first.</p>
     <nav class="social" aria-label="Find me">
       <a href="https://www.instagram.com/imadulla.dev/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
       <a href="https://github.com/syed-imadulla" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
@@ -77,11 +80,11 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;backgroun
     </nav>
   </div>
 
-  <form class="word" id="word">
+  <div class="lift ask"><form class="word" id="word">
     <label for="w">Got a word from my Reel?</label>
     <div><input id="w" name="w" placeholder="Type it here" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="24" aria-describedby="say"><button>Open</button></div>
     <p id="say" role="status"></p>
-  </form>
+  </form></div>
 
   <h2>Free from my <em>Reels</em></h2>
   <ul class="list" id="kits"></ul>
