@@ -203,7 +203,7 @@ window.PAGE = {
    "links": [
     [
      "Open",
-     "https://syedimadulla.me"
+     "https://github.com/syed-imadulla"
     ]
    ]
   }
