@@ -16,12 +16,14 @@ function run(raw: string, replayBoot: () => void): string | null {
   const go = (url: string) => { window.location.href = url; return null; };
 
   switch (command) {
-    case 'help': return 'ls, open <project>, projects, plugins, resume, contact, play, boot, clear';
+    case 'help': return 'ls, open <project>, about, stack, projects, plugins, resume, contact, play, boot, clear';
     case 'ls': return NAMES;
     case 'open':
     case 'cd':
       if (PAGES[argument]) return go(PAGES[argument]);
       return argument ? `No project called "${argument}". Try: ls` : 'Which one? Try: open flova';
+    case 'about': return go('/#about');
+    case 'stack': return go('/#stack');
     case 'projects': return go('/projects/');
     case 'plugins': return go('/#plugins');
     case 'resume': return go(SITE.resume);

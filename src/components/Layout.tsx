@@ -1,16 +1,21 @@
 import type { ReactNode } from 'react';
 import { SITE } from '../data/site';
+import { BackToTop } from './BackToTop';
+import { useReveal } from './useReveal';
 
 export function Layout({ children }: { children: ReactNode }) {
+  useReveal();
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="wrap site-header-row">
-          <a className="logo" href="/">SYED <span>_</span> IMADULLA</a>
+          <a className="logo" href="/" aria-label="Syed Imadulla, home"><span className="logo-tilde">~</span>SYED<span>_</span>IMADULLA</a>
           <nav aria-label="Main">
-            <a href="/projects/">Projects</a>
-            <a href="/#experience">Experience</a>
+            <a href="/#about">About</a>
+            <a href="/#projects">Projects</a>
+            <a className="nav-wide" href="/#experience">Experience</a>
             <a className="nav-wide" href="/#plugins">Plugins</a>
             <a href="#contact">Contact</a>
             <a className="nav-resume" href={SITE.resume}>Resume</a>
@@ -18,6 +23,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main id="main">{children}</main>
+      <BackToTop />
       <footer id="contact" className="site-footer">
         <div className="wrap site-footer-row">
           <h2>Want to build something together?</h2>

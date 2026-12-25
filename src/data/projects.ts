@@ -181,6 +181,15 @@ export const experience: { when: string; title: string; text: string; href?: str
   { when: '2024 to 2028', title: 'B.E. in Computer Science, SJCIT', text: 'CGPA 9.40 out of 10.' },
 ];
 
+/** Only tools that a project on this site really uses, and where. */
+export const stack: [part: string, tools: string, used: string][] = [
+  ['Interface', 'React, TypeScript, Tailwind CSS', 'FLOVA, Praroha, SAVEit'],
+  ['Backend', 'Node.js, Express, Python, FastAPI, Flask', 'Chaos to Solution, Praroha, Tender Saathi'],
+  ['Data', 'PostgreSQL, Supabase, MongoDB, SQLite', 'FLOVA, SAVEit, Tender Saathi'],
+  ['AI', 'Groq, Gemini, Whisper, embeddings, agents', 'FLOVA, SAVEit, Tender Saathi'],
+  ['Shipping', 'Docker, GitHub Actions, Vercel, Azure', 'GitSync, Peblo TV, Praroha'],
+];
+
 export const plugins: Plugin[] = [
   {
     name: 'Human Touch',
