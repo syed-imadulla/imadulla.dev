@@ -28,11 +28,11 @@ export interface CaseStudy {
 export const flovaStudy: CaseStudy = {
   project: flova,
   liveLabel: 'Open FLOVA',
-  intro: 'Tells people with irregular income what is safe to spend today. They just speak.',
+  intro: 'For people whose income changes every day. They say what they earned and spent, and it tells them what’s safe to spend today.',
   facts: [
+    ['Result', '16 releases in the first month'],
     ['My role', 'Team lead, backend and AI'],
     ['Team', 'Four people'],
-    ['Proof', '16 releases in the first month'],
     ['Stack', 'React, TypeScript, Supabase, Groq, Capacitor'],
   ],
   problem: 'A mechanic earns ₹1,500 one day and nothing the next, and some of the cash he holds belongs to customers. Monthly budgets don’t fit him. One wrong number can cost him the rent, so AI can’t be trusted with the maths.',
@@ -44,23 +44,23 @@ export const flovaStudy: CaseStudy = {
     { name: 'Postgres', detail: 'row-level security' },
     { name: 'Money engine', detail: 'today’s safe limit' },
   ],
-  whenItFails: 'If a model is down or retired, the server tries the next one. If none answers, FLOVA replies from the stored facts without AI.',
+  whenItFails: 'If one AI model is down, the server tries the next. If none of them answer, FLOVA still replies using the entries it has saved, without AI.',
   decisions: [
     {
-      title: 'The model never calculates',
-      why: 'It only returns a draft. Balances come from a plain TypeScript engine that counts in whole paise, so the same entries always give the same answer.',
-      instead: 'Asking the model “how much is left?”',
+      title: 'The AI never does the maths',
+      why: 'It only fills in a draft. The balance comes from ordinary TypeScript code that counts in whole paise, so the same entries always give the same answer.',
+      instead: 'Asking the AI “how much is left?”',
       cost: 'Every new kind of money question needs its own code and tests.',
     },
     {
-      title: 'Five read-only agents, one writer',
-      why: 'A router picks the agents. They return labelled facts, and one model turns those into a sentence. A rupee amount that isn’t in the facts rejects the answer.',
+      title: 'Five agents look, one writes',
+      why: 'The agents can only read data, not change it. They bring back facts, and one model turns those into a sentence. If the sentence has a rupee amount that isn’t in the facts, it’s rejected.',
       instead: 'One big prompt holding all the user’s data',
-      cost: 'The router uses keywords, so an unusual question gets a general overview.',
+      cost: 'Agents are picked by keywords, so an unusual question gets a general overview.',
     },
     {
-      title: 'Privacy lives in the database',
-      why: 'Postgres checks the owner of every row. Each entry also carries its own ID, so a retry on a bad network can’t save it twice.',
+      title: 'The database checks who owns what',
+      why: 'Postgres checks the owner of every row. Each entry also has its own ID, so trying again on a bad network can’t save it twice.',
       instead: 'Checking the user in app code',
       cost: 'Every table needs its own policies and tests.',
     },
@@ -70,7 +70,7 @@ export const flovaStudy: CaseStudy = {
     input: '“I spent all the borrowed money” (said in Hindi)',
     before: 'Saved a ₹2,000 expense',
     after: 'Asks “How much?”',
-    cause: 'The model filled in a missing amount, and the app trusted it.',
+    cause: 'The AI filled in an amount that was missing, and the app believed it.',
     fix: 'The app now reads the amounts from the spoken words itself, including Hindi ones like “dedh sau” (150), and drops any amount the person didn’t say.',
   },
   tested: '990 automated checks run on every push. 269 of them test the database rules.',
@@ -89,9 +89,9 @@ export const ctsStudy: CaseStudy = {
   liveLabel: 'Open the app',
   intro: 'Gave about 63 hackathon teams a different challenge each, during a live event.',
   facts: [
+    ['Result', 'About 63 teams used it at a live event'],
     ['My role', 'Idea, AI layer and backend'],
     ['Team', 'Two people'],
-    ['Proof', 'Used live by about 63 teams'],
     ['Stack', 'React, Node.js, MongoDB, Groq, Gemini'],
   ],
   problem: 'Every team needed its own problem, restriction and resource. They had to be about equally hard and never repeat, and a hall full of students couldn’t wait for a slow or broken AI.',
@@ -106,21 +106,21 @@ export const ctsStudy: CaseStudy = {
   whenItFails: 'If Groq fails, Gemini takes over. If both fail, the team gets a challenge already stored on the server.',
   decisions: [
     {
-      title: 'Score similarity, then retry',
+      title: 'Too similar? Write another',
       why: 'Each challenge is compared with earlier ones: half on the problem, a quarter on the restriction, a quarter on the resource. If it is too close, the AI writes another, up to three more times.',
       instead: 'Only telling the AI to “be different”',
       cost: 'It compares wording, so the same idea in new words can slip through.',
     },
     {
-      title: 'The database settles races',
+      title: 'The database stops double entries',
       why: 'Two teams can submit in the same second. A unique index on event and challenge rejects the second copy, and the server makes a new one.',
       instead: 'Checking first, then saving',
-      cost: 'A clash costs one more AI call.',
+      cost: 'Each clash needs one more AI call.',
     },
     {
-      title: 'The last fallback needs no AI',
-      why: 'After two providers, the app uses challenges stored on the server. An outage lowers variety, but it doesn’t stop the event.',
-      instead: 'Retrying one provider until it answers',
+      title: 'The last backup needs no AI',
+      why: 'If both AI services fail, the app uses challenges stored on the server. Teams get less variety, but the event doesn’t stop.',
+      instead: 'Retrying one service until it answers',
       cost: 'Someone has to prepare those challenges before the event.',
     },
   ],
@@ -133,7 +133,7 @@ export const ctsStudy: CaseStudy = {
     fix: 'It now reads 120 characters before the phrase and 80 after, and understands words like “no”, “without” and “prohibited”.',
   },
   tested: '299 backend and 74 front-end tests passed on that fix. About 63 teams used the app at the event.',
-  limit: '“Same level” comes from shared rules. We didn’t measure how hard each team found its challenge.',
+  limit: 'We used the same rules to keep challenges equally hard, but we didn’t measure how hard each team found theirs.',
   people: [
     ['Safiya', 'First backend and AI generation, front end and event guide'],
     ['Syed Imadulla', 'Idea and format, similarity and link checks, teams and timer'],
@@ -146,9 +146,9 @@ export const tenderStudy: CaseStudy = {
   liveLabel: 'Try it',
   intro: 'Finds the Indian Standard a government tender needs, and shows how strong the evidence is.',
   facts: [
+    ['Result', '23,510 standards searchable, no wrong picks in 5 trick cases'],
     ['My role', 'Search, safety rules and evaluation'],
     ['Built for', 'Smart India Hackathon, SIH26108'],
-    ['Proof', 'Searches 23,510 standards'],
     ['Stack', 'Python, Flask, SQLite, embeddings, React'],
   ],
   problem: 'An officer has to name the right standard for every item in a tender. A wrong or withdrawn one can end up in a real contract, and a chatbot can invent a number that doesn’t exist.',
@@ -163,22 +163,22 @@ export const tenderStudy: CaseStudy = {
   whenItFails: 'If details are missing, it asks for them. If only the title matches, it marks the result for human review.',
   decisions: [
     {
-      title: 'It picks, it never invents',
+      title: 'It can only pick real standards',
       why: 'Every suggestion comes from a local catalogue of 35,208 real records, not from a model’s memory. It also runs without internet.',
-      instead: 'Asking a chatbot for the standard',
+      instead: 'Asking a chatbot which one to use',
       cost: 'If a standard isn’t in the catalogue, it can’t be found.',
     },
     {
       title: 'Rules can overrule the search',
       why: 'Fixed checks compare material, heat, pressure and status. PVC pipe for steam at 220 °C is rejected, even when the words match.',
       instead: 'Trusting the top search result',
-      cost: 'It is over-careful. Only 1 of its 7 “unclear” flags in testing was right.',
+      cost: 'It’s too careful. In testing, only 1 of its 7 “unclear” flags was right.',
     },
     {
-      title: 'I measured five search setups',
-      why: 'On 20 cases, keyword search alone matched the full pipeline at about 90%, in 236 ms instead of 806. I kept search by meaning for tenders that use different words.',
+      title: 'I tested five ways to search',
+      why: 'On 20 cases, plain keyword search did as well as the full system: about 90%, in 236 ms instead of 806. I still kept search by meaning, for tenders that use different words.',
       instead: 'Assuming more AI is better',
-      cost: 'Slower answers, for a gain that 20 cases can’t prove.',
+      cost: 'Answers are slower, and 20 cases can’t prove the gain.',
     },
   ],
   bug: {
@@ -200,11 +200,11 @@ export const tenderStudy: CaseStudy = {
 export const prarohaStudy: CaseStudy = {
   project: praroha,
   liveLabel: 'Open Praroha',
-  intro: 'Grows one idea into a story world, and shows where every part of it came from.',
+  intro: 'You give it one idea and it grows a story world, then shows you where every part came from.',
   facts: [
+    ['Result', 'Live app, with more than 360 backend tests'],
     ['My role', 'Architecture and code'],
-    ['Team', 'Team Supreme, four people'],
-    ['Built for', 'Vedanta Makeathon'],
+    ['Team', 'Team Supreme, four people, at Vedanta Makeathon'],
     ['Stack', 'React, FastAPI, Postgres, Gemini'],
   ],
   problem: 'AI can write a whole world in one go. But then the writer can’t tell which parts are theirs, and changing one idea means starting again.',
@@ -219,7 +219,7 @@ export const prarohaStudy: CaseStudy = {
   whenItFails: 'If an AI service fails, the app shows the error and a retry button. It never shows a sample result as if it were real.',
   decisions: [
     {
-      title: 'Nothing grows before a choice',
+      title: 'The writer chooses first',
       why: 'The app offers three worlds and waits. The choice and the reason are saved, and everything after builds on them.',
       instead: 'Generating the full world at once',
       cost: 'One more step before the exciting part.',
@@ -259,11 +259,11 @@ export const prarohaStudy: CaseStudy = {
 export const humanTouchStudy: CaseStudy = {
   project: humanTouch,
   liveLabel: 'Try the scanner',
-  intro: 'Edits a draft without changing what it claims, then checks its own work.',
+  intro: 'Cleans up your draft without changing what it says, then checks its own work.',
   facts: [
+    ['Result', 'AI judges preferred it to plain AI in 22 of 30 blind comparisons'],
     ['My role', 'Solo'],
     ['Type', 'Plugin for AI assistants'],
-    ['Proof', 'Tested against plain AI on 15 drafts'],
     ['Stack', 'Python, no dependencies'],
   ],
   problem: 'Ask AI to polish a paper and “may improve” becomes “significantly improves”. The sentence sounds better, but the claim is now false, and the author may not notice.',
@@ -281,7 +281,7 @@ export const humanTouchStudy: CaseStudy = {
       title: 'Code checks the AI',
       why: 'A Python script compares both versions for changed numbers, lost doubts, swapped names and different units.',
       instead: 'Asking the same AI if its edit was good',
-      cost: 'A clean report lowers the risk, but doesn’t prove nothing changed.',
+      cost: 'A clean report lowers the risk, but it can’t prove that nothing changed.',
     },
     {
       title: 'Tested on human writing too',
@@ -291,7 +291,7 @@ export const humanTouchStudy: CaseStudy = {
     },
     {
       title: 'No promises about AI detectors',
-      why: 'It is an editor, not a disguise. It never adds fake mistakes, and it writes an AI-use statement for the author.',
+      why: 'It edits writing. It doesn’t help anyone hide AI use, so it never adds fake mistakes, and it writes an AI-use statement for the author.',
       instead: 'Selling a “0% AI” score',
       cost: 'People looking for that will go elsewhere.',
     },
@@ -313,11 +313,11 @@ export const humanTouchStudy: CaseStudy = {
 export const hackKitStudy: CaseStudy = {
   project: hackKit,
   liveLabel: 'Open Hack Kit',
-  intro: 'Takes a hackathon team from problem statement to pitch, and puts the idea on trial first.',
+  intro: 'Helps a hackathon team get from the problem statement to the pitch, and tests the idea hard on the way.',
   facts: [
+    ['Result', 'Its AI jury found real bugs in a mock project'],
     ['My role', 'Solo'],
     ['Type', 'Plugin for AI assistants'],
-    ['Proof', 'Every release tried on a full mock project'],
     ['Stack', 'Python, Markdown, agents'],
   ],
   problem: 'Teams often build the first idea they like. Ask AI about it and it usually agrees, so the weak spot shows up in front of the judges.',
@@ -339,13 +339,13 @@ export const hackKitStudy: CaseStudy = {
     },
     {
       title: 'A script counts the votes',
-      why: 'A pass needs 75% of all votes. If a make-or-break guess is still untested, a pass becomes “revise”.',
+      why: 'An idea needs 75% of all votes to pass. If it depends on a guess nobody has tested, a pass becomes “revise”.',
       instead: 'Letting the AI write the verdict',
       cost: 'Fixed rules can be too strict for an unusual idea.',
     },
     {
       title: 'Guesses are marked as guesses',
-      why: 'Each claim is labelled checked, from the team, AI’s guess or unknown. A confident AI answer never counts as proof.',
+      why: 'Each claim gets a label: checked, from the team, AI’s guess or unknown. A confident AI answer never counts as proof.',
       instead: 'Treating all text as fact',
       cost: 'Teams have to go and check things.',
     },
@@ -366,11 +366,11 @@ export const hackKitStudy: CaseStudy = {
 
 export const gitsyncStudy: CaseStudy = {
   project: gitsync,
-  intro: 'Keeps a running app the same as its Git repository, and repairs it when it isn’t.',
+  intro: 'Keeps a running app the same as its Git repository, and fixes it when the two don’t match.',
   facts: [
+    ['Result', 'Rolled a real container back from 2.0.0 to 1.0.0'],
     ['My role', 'Solo'],
     ['Type', 'College project'],
-    ['Proof', 'Rolls back real Docker containers'],
     ['Stack', 'TypeScript, Express, React, Docker'],
   ],
   problem: 'Someone changes a server by hand and nobody writes it down. Now Git says one thing and the server runs another. Large tools solve this, but they hide how it works.',
@@ -385,7 +385,7 @@ export const gitsyncStudy: CaseStudy = {
   whenItFails: 'It tries to repair the app twice, then stops and shows the error, so a broken version can’t restart forever.',
   decisions: [
     {
-      title: 'Running isn’t enough',
+      title: 'Running doesn’t mean working',
       why: 'A deployment succeeds only when the container is healthy and the app itself reports the right version.',
       instead: 'Trusting that the command finished',
       cost: 'The app must have a version address.',
@@ -421,9 +421,9 @@ export const saveitStudy: CaseStudy = {
   project: saveit,
   intro: 'Turns saved reels and shorts into notes you can search.',
   facts: [
+    ['Result', '175 automated tests, 5 of 7 phases done'],
     ['My role', 'Solo'],
-    ['Stage', '5 of 7 phases done'],
-    ['Proof', '8 links tested before building'],
+    ['Stage', 'Still building'],
     ['Stack', 'React, Express, MongoDB, Whisper, Gemini'],
   ],
   problem: 'We save useful videos and never find them again. The platforms also block a lot of their content, so an app that claims to “analyse” every video is probably making some of it up.',
@@ -438,8 +438,8 @@ export const saveitStudy: CaseStudy = {
   whenItFails: 'The link is already saved, so nothing is lost. The note says what could be read and why the rest couldn’t.',
   decisions: [
     {
-      title: 'Seven honest labels',
-      why: 'A note can say “full”, “partial” or “title only”. The reader always knows how much was really analysed.',
+      title: 'Every note says how much was read',
+      why: 'There are seven labels, like “full”, “partial” and “title only”, so you always know how much was really analysed.',
       instead: 'Just “done” or “failed”',
       cost: 'Every step has to report exactly what it got.',
     },
@@ -474,9 +474,9 @@ export const studyflowStudy: CaseStudy = {
   project: studyflow,
   intro: 'Connects goals, a planner and a focus timer, so a student sees what to do next.',
   facts: [
+    ['Result', 'Goals and planner stay in sync, with over 200 tests'],
     ['My role', 'Solo'],
     ['Built', 'June to August 2026'],
-    ['Proof', 'Over 200 automated tests'],
     ['Stack', 'Node.js, Express, MongoDB, JavaScript'],
   ],
   problem: 'Students keep goals in one app and a timetable in another. Finish something in one and the other still says it’s due, so neither can be trusted.',
@@ -503,8 +503,8 @@ export const studyflowStudy: CaseStudy = {
       cost: 'Screens can’t decide anything while offline.',
     },
     {
-      title: 'One service crosses the border',
-      why: 'The planner never edits a goal directly. Every change goes through one sync service with clear rules.',
+      title: 'Only one service changes both',
+      why: 'The planner never edits a goal by itself. Every change goes through one sync service with clear rules.',
       instead: 'Letting each part edit the other',
       cost: 'Undo steps are written by hand, not by the database.',
     },
@@ -527,9 +527,9 @@ export const pebloTvStudy: CaseStudy = {
   project: pebloTv,
   intro: 'A small streaming site with its own editor, built so viewers never see a half-published catalogue.',
   facts: [
+    ['Result', '82 records published, 3 bad ones blocked'],
     ['My role', 'Solo'],
     ['Built for', 'Peblo platform engineer challenge'],
-    ['Proof', '82 records published, 3 bad ones blocked'],
     ['Stack', 'FastAPI, PostgreSQL, React, Docker, Nginx'],
   ],
   problem: 'Editors change shows all day while people are watching. One missing image or a crash during publishing shouldn’t break the site for everyone.',
@@ -544,7 +544,7 @@ export const pebloTvStudy: CaseStudy = {
   whenItFails: 'If publishing stops halfway, only a temporary file is left behind. Viewers keep the last good catalogue.',
   decisions: [
     {
-      title: 'Swap the file in one move',
+      title: 'Swap the whole file at once',
       why: 'The new catalogue is written to a temporary file, then renamed. Viewers get the old one or the new one, never half of each.',
       instead: 'Writing over the live file',
       cost: 'The rename trick needs a different version for cloud storage.',

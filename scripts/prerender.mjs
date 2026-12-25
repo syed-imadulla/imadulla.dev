@@ -19,7 +19,7 @@ for (const route of [...routes, notFound]) {
   let html = template.replace(/%(title|description|url|image)%/g, (_, key) => values[key]);
   if (route === notFound) html = html.replace('content="index, follow"', 'content="noindex"').replace(/\s*<link rel="canonical"[^>]*>/, '');
   html = html.replace('<div id="root"></div>', () => `<div id="root">${render(route.path)}</div>`);
-  const first = route.path === '/' ? ['orbitron-latin-900', 'share-tech-mono'] : ['chakra-petch'];
+  const first = route.path === '/' ? ['orbitron-latin-900', 'share-tech-mono'] : ['chakra-petch', 'share-tech-mono'];
   html = html.replace('</title>', () => `</title>${preload(['orbitron-latin-800', 'ibm-plex-sans-latin-400', 'ibm-plex-sans-latin-600', ...first])}`);
   const file = route === notFound ? join(dist, '404.html') : join(dist, route.path, 'index.html');
   await mkdir(dirname(file), { recursive: true });

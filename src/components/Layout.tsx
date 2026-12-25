@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { SITE } from '../data/site';
 import { BackToTop } from './BackToTop';
 import { BreakTime } from './BreakTime';
+import { Menu } from './Menu';
 import { useReveal } from './useReveal';
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -13,15 +14,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="site-header">
         <div className="wrap site-header-row">
           <a className="logo" href="/" aria-label="Syed Imadulla, home"><span className="logo-tilde">~</span>SYED<span>_</span>IMADULLA</a>
-          <nav aria-label="Main">
-            <a href="/#projects">Projects</a>
-            <a href="/#about">About</a>
-            <a className="nav-wide" href="/#stack">Stack</a>
-            <a className="nav-wide" href="/#experience">Experience</a>
-            <a className="nav-wide" href="/#plugins">Plugins</a>
-            <a href="#contact">Contact</a>
-            <a className="nav-resume" href={SITE.resume}>Resume</a>
-          </nav>
+          <Menu />
         </div>
       </header>
       <main id="main">{children}</main>

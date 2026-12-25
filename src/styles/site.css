@@ -77,10 +77,14 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .logo span { color: var(--logo-blue); }
 .logo .logo-tilde { font: 600 18px/1 var(--font-mono); }
 .logo:hover { color: #fff; transform: scale(1.03); }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 26px; font: 400 15px/1.5 var(--font-mono); }
-.site-header nav a { color: var(--paper); text-decoration: none; padding: 11px 0; }
-.site-header nav a:hover { text-decoration: underline; }
-.site-header nav .nav-resume { color: var(--yellow); text-decoration: underline; }
+/* The menu: keyboard keys. The one for the current section stays pressed and lit */
+.site-header nav { display: flex; flex-wrap: wrap; gap: 9px; font: 400 16px/1 'Share Tech Mono', var(--font-mono); -webkit-text-stroke: .3px; }
+.key-cap { display: grid; place-items: center; height: 38px; padding: 0 13px; background: #dfe9e4; color: var(--ink); border: 3px solid #020709; border-radius: 7px; box-shadow: 0 5px 0 #020709, inset 0 -4px 0 #b3c6be; transform: translateY(-3px); text-decoration: none; transition: transform .08s, box-shadow .08s, background .08s; }
+.key-cap:hover { background: #fff; color: var(--ink); }
+.key-cap:active, .key-cap[aria-current] { transform: translateY(1px); box-shadow: 0 1px 0 #020709, inset 0 0 0 #b3c6be; }
+.key-cap[aria-current] { background: var(--yellow); }
+.key-resume { background: var(--coral); box-shadow: 0 5px 0 #020709, inset 0 -4px 0 #c93d1b; }
+.key-resume:hover { background: #ff7a5a; }
 .site-footer.band { background: var(--coral); color: var(--ink); }
 .site-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; padding-block: 44px 40px; }
 .site-footer h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.9rem); letter-spacing: 0; }
@@ -238,7 +242,10 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .machine-slot { position: relative; width: 168px; height: 20px; padding: 4px; background: #020709; border-radius: 4px; box-shadow: 0 3px 0 #fff; }
 .machine-slot i { display: block; height: 100%; background: var(--disk); animation: pushed .25s ease-out; }
 @keyframes pushed { from { transform: translateY(-9px); } }
-.machine-light { width: 13px; height: 13px; background: #27c93f; border: 2.5px solid #020709; border-radius: 50%; }
+.machine-eject { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; background: #fff; border: 3px solid #020709; border-radius: 6px; box-shadow: 0 4px 0 #020709; transform: translateY(-2px); font: 400 16px/1 'Share Tech Mono', var(--font-mono); -webkit-text-stroke: .3px; }
+.machine-eject:hover { background: var(--yellow); }
+.machine-eject:active { transform: translateY(2px); box-shadow: 0 0 0 #020709; }
+.machine-eject:disabled { transform: translateY(2px); box-shadow: 0 0 0 #020709; background: #c3d3cc; color: #4d625f; cursor: default; }
 .disks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(18px, 4svh, 34px) 22px; }
 .disk { position: relative; grid-column: span 2; padding: 0; border: 0; background: none; transition: transform .2s; }
 .disk:nth-child(4) { grid-column: 2 / span 2; }
@@ -247,7 +254,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .disk:nth-child(even) { transform: rotate(1.4deg); }
 .disk:hover { transform: translateY(-7px); }
 /* The loaded disk is in the machine, so only its outline stays on the desk */
-.disk[aria-pressed='true'] { transform: none; cursor: default; }
+.disk[aria-pressed='true'] { transform: none; }
 .disk[aria-pressed='true'] svg { filter: none; }
 .disk[aria-pressed='true'] path { fill: none; stroke: var(--edge); stroke-dasharray: 6 6; stroke-width: 2.5; }
 .disk[aria-pressed='true'] :is(.disk-metal, .disk-hole, .disk-label, .disk-line) { display: none; }
@@ -337,6 +344,9 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .case-facts div { padding: 16px 20px 18px; }
 .case-facts div + div { border-left: 1px solid var(--edge); }
 .case-facts dt { font-size: 15px; color: var(--yellow); }
+.case-facts div:first-child { background: var(--yellow); color: var(--ink); }
+.case-facts div:first-child dt { color: var(--ink); }
+.tiles .tile-result { margin-top: 8px; font-weight: 600; color: var(--link); }
 .case-facts dd { font-weight: 600; line-height: 1.35; }
 .case-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 40px; }
 .case-problem { font-size: 20px; max-width: 40em; }
@@ -443,7 +453,8 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   .logo { font-size: 16px; }
   [id] { scroll-margin-top: 24px; }
   .site-header { position: static; }
-  .site-header nav { gap: 0 18px; font-size: 14px; }
+  .site-header nav { gap: 7px; font-size: 15px; }
+  .key-cap { height: 36px; padding: 0 10px; }
   .site-header nav .nav-wide { display: none; }
   .hero { min-height: calc(100svh - 99px); padding: 40px 20px 10px; }
   .hero-grid { gap: 14px; }
@@ -474,7 +485,9 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   .machine { padding: 12px 12px 0; box-shadow: 6px 6px 0 #020709; }
   .machine-screen { padding: 16px; font-size: 15px; min-height: 365px; }
   .machine-screen li { grid-template-columns: 7.6em 1fr; }
-  .machine-slot { width: 110px; }
+  .machine-slot { width: 84px; }
+  .machine-chin { gap: 12px; }
+  .machine-badge { font-size: 12px; letter-spacing: 0; }
   .disks { gap: 20px 18px; }
   .disk, .disk:nth-child(4) { grid-column: span 3; }
   .disk:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
@@ -522,4 +535,18 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 900px) {
+  .site-header-row { padding-bottom: 12px; }
+}
+@media (max-width: 620px) {
+  .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-facts div:is(:first-child, :last-child) { grid-column: 1 / -1; }
+  .case-facts div:is(:nth-child(2), :last-child) { border-left: 0; }
+  .case-facts div:last-child { border-top: 1px solid var(--edge); }
+}
+@media (max-width: 360px) {
+  .site-header nav { gap: 4px; font-size: 13px; }
+  .key-cap { padding: 0 5px; }
 }
