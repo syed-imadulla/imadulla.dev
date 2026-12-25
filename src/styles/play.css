@@ -62,7 +62,10 @@
   .console-button { width: 124px; height: 124px; }
   .console-note { width: 92%; max-width: none; padding: 8px 12px; font-size: 15px; }
   .console-note b { font-size: 20px; }
-  .invite { left: 10px; gap: 10px; }
+  .invite { left: 8px; gap: 8px; }
   .invite-man { width: 48px; height: 57px; margin-bottom: -9px; }
-  .invite-card b { font-size: 17px; }
+  .invite-card { gap: 9px; padding-left: 12px; padding-right: 0; }
+  .invite-card b { font-size: 16px; }
+  .invite-card .btn { padding-inline: 14px; }
+  .invite-no { width: 36px; }
 }
