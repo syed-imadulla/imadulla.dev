@@ -27,7 +27,7 @@ function run(raw: string, replayBoot: () => void): string | null {
     case 'plugins': return go('/#plugins');
     case 'resume': return go(SITE.resume);
     case 'contact': return SITE.email;
-    case 'play': return go('/#play');
+    case 'play': return go('/play/');
     case 'boot': replayBoot(); return 'Booting again.';
     case 'whoami': return 'A visitor. Welcome.';
     default: return `I don't know "${command}". Try: help`;

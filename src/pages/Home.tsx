@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { BootReplay } from '../components/BootReplay';
 import { CopyCommand } from '../components/CopyCommand';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
-import { PlayBreak } from '../components/PlayBreak';
 import { Terminal } from '../components/Terminal';
-import { abilities, cts, experience, flova, habits, highlights, plugins, tender, type FeaturedProject } from '../data/projects';
+import { cts, experience, flova, highlights, plugins, tender, type FeaturedProject } from '../data/projects';
 import { SITE } from '../data/site';
 
 function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boolean }) {
@@ -19,7 +18,7 @@ function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boole
           {project.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
         <p className="card-links">
-          <a href={project.page}>How it was built<span className="sr-only">: {project.name}</span></a>
+          <a href={project.page}>See the engineering<span className="sr-only"> behind {project.name}</span></a>
           <a href={project.live}>Live<span className="sr-only"> {project.name}</span></a>
           <a href={project.code}>Code<span className="sr-only"> for {project.name}</span></a>
         </p>
@@ -81,22 +80,11 @@ export function Home() {
               <div><h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3><p>{item.text}</p></div>
             </li>
           ))}
+          <li>
+            <span className="when">Tools</span>
+            <p>React, TypeScript, Node.js, Python, PostgreSQL, MongoDB, Docker, GitHub Actions</p>
+          </li>
         </ol>
-      </section>
-
-      <section id="habits" className="wrap habits">
-        <h2>What I carry into every project</h2>
-        <p className="lead">The tools change. These four ideas don’t.</p>
-        <ul>
-          {habits.map((habit) => (
-            <li key={habit.title}>
-              <div><h3>{habit.title}</h3><p>{habit.text}</p></div>
-              <dl>
-                {habit.proof.map(([project, example]) => <div key={project}><dt>{project}</dt><dd>{example}</dd></div>)}
-              </dl>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <svg className="torn" aria-hidden="true" viewBox="0 0 1280 26" preserveAspectRatio="none"><path d={TORN} /></svg>
@@ -118,18 +106,7 @@ export function Home() {
           </div>
         </div>
       </section>
-      <svg className="torn torn-flip" aria-hidden="true" viewBox="0 0 1280 26" preserveAspectRatio="none"><path d={TORN} /></svg>
-
-      <section id="about" className="wrap about">
-        <h2>What I can do for a team</h2>
-        <ul>
-          {abilities.map((ability) => <li key={ability.title}><h3>{ability.title}</h3><p>{ability.text}</p></li>)}
-        </ul>
-        <p className="tools"><strong>Tools I’ve shipped with:</strong> React, TypeScript, Node.js, Python, PostgreSQL, Supabase, MongoDB, Docker, GitHub Actions and Android builds with Capacitor.</p>
-        <p className="actions"><a className="btn btn-main" href={`mailto:${SITE.email}`}>Email me about an internship</a><a className="btn" href={SITE.resume}>Read my resume</a></p>
-      </section>
-
-      <PlayBreak />
+      <svg className="torn torn-flip torn-last" aria-hidden="true" viewBox="0 0 1280 26" preserveAspectRatio="none"><path d={TORN} /></svg>
     </>
   );
 }

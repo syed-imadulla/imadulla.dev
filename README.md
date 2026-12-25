@@ -12,7 +12,7 @@ This repository contains my personal portfolio website, designed to act as an en
 
 ## Design
 
-An engineer's notebook: grid paper, a working terminal, solid card shadows and torn edges. The palette is deep petrol, pale mint paper and coral. The main content of each project page is "How it was built": the problem, the workflow, what went wrong, and who did what.
+An engineer's notebook: grid paper, a working terminal, solid card shadows and torn edges. The palette is deep petrol, pale mint paper and coral. Every project page uses the same short template: problem, how it works, three decisions with their costs, what broke, how it was tested, and who built it.
 
 ## Pages
 
@@ -20,11 +20,9 @@ An engineer's notebook: grid paper, a working terminal, solid card shadows and t
 | --- | --- |
 | Home | `src/pages/Home.tsx` |
 | All projects | `src/pages/Projects.tsx` |
-| FLOVA | `src/pages/Flova.tsx` |
-| Chaos to Solution | `src/pages/Cts.tsx` |
-| Tender Saathi | `src/pages/TenderSaathi.tsx` |
+| Every project page | `src/pages/CaseStudyPage.tsx` |
 
-Project cards, plugins and the full list live in `src/data/projects.ts`. Contact details live in `src/data/site.ts`.
+The text of each project page lives in `src/data/caseStudies.ts`. Project cards, plugins and the full list live in `src/data/projects.ts`. Contact details live in `src/data/site.ts`.
 
 ## Local Development
 

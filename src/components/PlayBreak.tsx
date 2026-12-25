@@ -8,7 +8,7 @@ export function PlayBreak() {
   return (
     <section id="play" className="wrap play">
       <div>
-        <h2>Take a break</h2>
+        <h1>Take a break</h1>
         <p>Stretch the stick, cross the gap. Land in the red zone for double score.</p>
         {!playing && <button type="button" className="btn" onClick={() => setPlaying(true)}>Play stick-man</button>}
       </div>

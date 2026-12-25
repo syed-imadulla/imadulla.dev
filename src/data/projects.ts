@@ -39,48 +39,45 @@ const GH = 'https://github.com/syed-imadulla';
 export const flova: FeaturedProject = {
   name: 'FLOVA',
   question: 'Can I spend today and still pay rent?',
-  summary: 'A money app for people whose income changes every day. They speak, it keeps count, and nothing is saved until they say yes.',
+  summary: 'A voice money app for people whose income changes every day.',
   page: '/projects/flova/',
   live: 'https://myflova.vercel.app',
   code: `${GH}/FLOVA`,
   image: '/projects/flova.webp',
   imageAlt: 'FLOVA listening to someone say what they earned and spent',
   facts: [
-    ['Team', 'Atharva, Supriya, Uday and me'],
-    ['My part', 'Team lead. Built the backend and AI agents, and shipped 16 releases'],
-    ['Status', 'From a 24-hour hackathon to an Android app'],
+    ['My part', 'Team lead. Backend, AI agents and 16 releases'],
+    ['Hard part', 'Stopping the AI from inventing amounts'],
   ],
 };
 
 export const cts: FeaturedProject = {
   name: 'Chaos to Solution',
   question: 'Why did the AI keep repeating itself?',
-  summary: 'Gives every hackathon team a different challenge of the same level: one problem, one restriction, one resource.',
+  summary: 'Gives every hackathon team its own problem, restriction and resource.',
   page: '/projects/chaos-to-solution/',
   live: 'https://cts-beta.vercel.app',
   code: 'https://github.com/safiya-18/Chaos_To_Solution',
   image: '/projects/cts.webp',
   imageAlt: 'Chaos to Solution asking a team to select one of eight themes',
   facts: [
-    ['Team', 'Safiya and me'],
-    ['My part', 'The idea, and the AI system that keeps every challenge different'],
-    ['Used by', 'About 63 teams at a college event'],
+    ['My part', 'The idea, the AI layer and the backend, with Safiya'],
+    ['Hard part', 'About 63 teams, no two with the same challenge'],
   ],
 };
 
 export const tender: FeaturedProject = {
   name: 'Tender Saathi',
   question: 'Which standard does this tender need?',
-  summary: 'Reads a government tender, finds the Indian Standard that fits, and shows how strong the evidence is.',
+  summary: 'Finds the Indian Standard that fits a government tender, with evidence.',
   page: '/projects/tender-saathi/',
   live: 'https://tendersaathi.vercel.app',
   code: `${GH}/Tender-saathi`,
   image: '/projects/tender-saathi.webp',
   imageAlt: 'Tender Saathi asking what tender to check',
   facts: [
-    ['Built for', 'Smart India Hackathon problem SIH26108'],
-    ['My part', 'The search, the safety rules and the evidence checks'],
-    ['Scale', 'Searches 23,510 Indian Standards records'],
+    ['My part', 'The search, the safety rules and the evaluation'],
+    ['Hard part', 'Refusing wrong matches, not only finding right ones'],
   ],
 };
 
@@ -88,48 +85,18 @@ export const tender: FeaturedProject = {
 export const highlights: { number: string; text: string; href: string }[] = [
   { number: '~63', text: 'teams used my hackathon app at one live event', href: '/projects/chaos-to-solution/' },
   { number: '16', text: 'releases of FLOVA in its first month', href: 'https://github.com/syed-imadulla/FLOVA/releases' },
-  { number: '10', text: 'pull requests merged into open source projects in GSSoC 2025', href: 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests' },
+  { number: '10', text: 'pull requests merged into open source projects in GSSoC 2025', href: '/#experience' },
   { number: '9.40', text: 'CGPA in Computer Science, SJCIT', href: '/#experience' },
 ];
 
+const GSSOC_PRS = 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests';
+
 export const experience: { when: string; title: string; text: string; href?: string }[] = [
-  { when: 'Nov 2026 to now', title: 'Lead developer, FLOVA', text: 'Led a team of four at The Big Hack 2.0, a 24-hour hackathon, then took the project to a released Android app.', href: '/projects/flova/' },
-  { when: 'Oct to Nov 2026', title: 'Chaos to Solution, IEEE Computer Society student branch', text: 'Built the challenge generator for a college event with one teammate. About 63 teams used it live.', href: '/projects/chaos-to-solution/' },
-  { when: 'Sep to Oct 2026', title: 'Tender Saathi, Smart India Hackathon', text: 'Built an evidence-first search over Indian Standards for problem SIH26108.', href: '/projects/tender-saathi/' },
-  { when: '2026', title: 'TCS TechBytes', text: 'Represented SJCIT at the statewide engineering IT quiz.' },
-  { when: 'Oct 2025', title: 'Hacktoberfest', text: 'Earned Super Contributor for open source pull requests.' },
-  { when: 'Jul to Oct 2025', title: 'GirlScript Summer of Code', text: 'Had 10 pull requests merged across two community projects, fixing navigation, forms and layout.', href: 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests' },
-  { when: '2024 to 2028', title: 'B.E. in Computer Science, SJCIT', text: 'SJC Institute of Technology, Karnataka. CGPA 9.40 out of 10.' },
-];
-
-export const abilities: { title: string; text: string }[] = [
-  { title: 'Take a product from idea to release', text: 'Database, server, screens, a signed app and the fixes that follow.' },
-  { title: 'Build AI people can trust', text: 'Agents, voice, search over real documents, and checks that catch the AI’s mistakes.' },
-  { title: 'Lead a small team', text: 'Pick the problem, split the work, and keep everyone’s code fitting together.' },
-];
-
-/** Engineering habits that show up in every featured project. */
-export const habits: { title: string; text: string; proof: [project: string, example: string][] }[] = [
-  {
-    title: 'AI suggests, something else decides',
-    text: 'I don’t let a model have the last word on anything that matters.',
-    proof: [['FLOVA', 'the person says yes before it saves'], ['CTS', 'rules check every challenge'], ['Tender Saathi', 'an officer accepts or rejects']],
-  },
-  {
-    title: 'Split the job into small specialists',
-    text: 'One part per job is easier to test, fix and trust.',
-    proof: [['FLOVA', 'a router and five agents'], ['CTS', 'one part writes, others check'], ['Tender Saathi', 'six separate stages']],
-  },
-  {
-    title: 'Answers come from real data',
-    text: 'If the facts don’t support it, it doesn’t get shown as fact.',
-    proof: [['FLOVA', 'every number is checked'], ['CTS', 'every resource is looked up'], ['Tender Saathi', 'only standards in the catalogue']],
-  },
-  {
-    title: 'Always have a next step',
-    text: 'AI services fail, so the app has to keep working without them.',
-    proof: [['FLOVA', 'other models, then a plain answer'], ['CTS', 'Groq, Gemini, then saved questions'], ['Tender Saathi', 'runs without internet']],
-  },
+  { when: 'Nov 2026 to now', title: 'FLOVA', text: 'Led four people at The Big Hack 2.0, a 24-hour hackathon, then took it to a released Android app.', href: flova.page },
+  { when: 'Oct to Nov 2026', title: 'IEEE Computer Society student branch', text: 'Built the challenge app for a live college event.', href: cts.page },
+  { when: 'Sep to Oct 2026', title: 'Smart India Hackathon', text: 'Built Tender Saathi for problem SIH26108.', href: tender.page },
+  { when: 'Jul to Oct 2025', title: 'GirlScript Summer of Code and Hacktoberfest', text: '10 pull requests merged in GSSoC. Super Contributor in Hacktoberfest.', href: GSSOC_PRS },
+  { when: '2024 to 2028', title: 'B.E. in Computer Science, SJCIT', text: 'CGPA 9.40 out of 10.' },
 ];
 
 export const plugins: Plugin[] = [
