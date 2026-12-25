@@ -248,9 +248,9 @@ export const prarohaStudy: CaseStudy = {
   tested: 'More than 360 backend tests, plus browser tests of the full journey.',
   limit: 'Images and voices come from outside services, so their speed and limits are not in our control.',
   people: [
-    ['Sandhya C', 'Team Supreme'],
-    ['Thriveni S A', 'Team Supreme'],
-    ['Teja J', 'Team Supreme'],
+    ['Sandhya C', 'Ideation, engineering decisions and bug fixes. Co-author on GitHub'],
+    ['Thriveni S A', 'Ideation, engineering decisions and bug fixes. Co-author on GitHub'],
+    ['Teja J', 'Ideation, engineering decisions and bug fixes. Co-author on GitHub'],
     ['Syed Imadulla', 'Architecture, backend, web app and deployment'],
   ],
   next: humanTouch,
