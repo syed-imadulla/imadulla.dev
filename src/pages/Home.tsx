@@ -1,29 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Boot } from '../components/Boot';
-import { CopyCommand } from '../components/CopyCommand';
+import { Cartridge } from '../components/Cartridge';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
-import { StackBench } from '../components/StackBench';
+import { StackMachine } from '../components/StackMachine';
 import { Terminal } from '../components/Terminal';
-import { allProjects, cts, experience, flova, highlights, plugins, tender, type FeaturedProject } from '../data/projects';
+import { allProjects, cts, experience, flova, plugins, tender, type FeaturedProject } from '../data/projects';
 import { SITE } from '../data/site';
 
 function ProjectCard({ project }: { project: FeaturedProject }) {
   return (
-    <article className="card project-card reveal">
+    <article className="project-card reveal">
       <a className="project-card-image" href={project.page} tabIndex={-1} aria-hidden="true"><img src={project.image} alt="" width={1280} height={800} /></a>
-      <div className="project-card-body">
-        <h3><a href={project.page}>{project.name}</a></h3>
-        <p className="question">{project.question}</p>
-        <p>{project.summary}</p>
-        <dl className="rows">
-          {project.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>
-        <p className="card-links">
-          <a href={project.page}>See the engineering<span className="sr-only"> behind {project.name}</span></a>
-          <a href={project.live}>Live<span className="sr-only"> {project.name}</span></a>
-          <a href={project.code}>Code<span className="sr-only"> for {project.name}</span></a>
-        </p>
-      </div>
+      <h3><a href={project.page}>{project.name}</a></h3>
+      <p>{project.summary}</p>
+      <p className="proof">{project.proof}</p>
+      <p className="card-links">
+        <a href={project.page}>See the engineering<span className="sr-only"> behind {project.name}</span></a>
+        <a href={project.live}>Live<span className="sr-only"> {project.name}</span></a>
+        <a href={project.code}>Code<span className="sr-only"> for {project.name}</span></a>
+      </p>
     </article>
   );
 }
@@ -63,8 +58,7 @@ export function Home() {
         <div className="wrap">
           <div className="work-head reveal">
             <h2>Projects</h2>
-            <p>Three featured ones, all live.</p>
-            <a className="btn btn-main" href="/projects/">See all {allProjects.length} projects</a>
+            <a href="/projects/">See all {allProjects.length} projects</a>
           </div>
           <div className="work-cards">
             {[flova, cts, tender].map((project) => <ProjectCard key={project.name} project={project} />)}
@@ -88,43 +82,46 @@ export function Home() {
         </div>
       </section>
 
-      <section id="stack" className="band band-end screen"><StackBench /></section>
+      <section id="stack" className="band band-end screen">
+        <div className="wrap">
+          <div className="stack-head reveal">
+            <h2>What I build with</h2>
+            <p>Load a disk to see what’s on it.</p>
+          </div>
+          <div className="reveal reveal-late"><StackMachine /></div>
+        </div>
+      </section>
 
       <section id="experience" className="screen">
-        <div className="wrap experience">
-        <div className="experience-side reveal">
-          <h2>Experience</h2>
-          <ul className="numbers">
-            {highlights.map((item) => <li key={item.number}><a href={item.href}><strong>{item.number}</strong><span>{item.text}</span></a></li>)}
-          </ul>
-        </div>
-        <ol className="reveal reveal-late">
-          {experience.map((item) => (
-            <li key={item.title}>
-              <span className="when">{item.when}</span>
-              <div><h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3><p>{item.text}</p></div>
-            </li>
-          ))}
-        </ol>
+        <div className="wrap">
+          <div className="stack-head reveal">
+            <h2>Experience</h2>
+            <p>Between classes for my B.E. in Computer Science at SJCIT, 2024 to 2028.</p>
+          </div>
+          <ol className="passes reveal">
+            {experience.map((item) => (
+              <li key={item.event}>
+                <a className="pass" href={item.href}>
+                  <span className="pass-role">{item.role}</span>
+                  <h3>{item.event}</h3>
+                  <span className="pass-text">{item.text}</span>
+                  <strong>{item.result}</strong>
+                  <span className="pass-when">{item.when}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section id="plugins" className="band screen plugins">
         <div className="wrap">
-          <h2>Plugins you can use today</h2>
-          <div className="plugin-grid">
-            {plugins.map((plugin) => (
-              <article key={plugin.name} className="plugin reveal">
-                <div className="plugin-head">
-                  <img src={plugin.logo} alt="" width={60} height={60} loading="lazy" />
-                  <div><h3><a href={plugin.page}>{plugin.name}</a></h3><p>Version {plugin.version}, MIT licence</p></div>
-                </div>
-                <p>{plugin.summary}</p>
-                <CopyCommand command={plugin.install} label={plugin.name} />
-                <p className="plugin-note">{plugin.worksIn}</p>
-                <p className="card-links"><a href={plugin.page}>See the engineering<span className="sr-only"> behind {plugin.name}</span></a></p>
-              </article>
-            ))}
+          <div className="stack-head reveal">
+            <h2>Plugins you can use today</h2>
+            <p>Copy one line, and it’s in your AI assistant.</p>
+          </div>
+          <div className="carts">
+            {plugins.map((plugin) => <div key={plugin.name} className="reveal"><Cartridge plugin={plugin} /></div>)}
           </div>
         </div>
       </section>

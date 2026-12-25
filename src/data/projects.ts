@@ -17,7 +17,7 @@ export interface ProjectInfo {
 export interface FeaturedProject extends ProjectInfo {
   live: string;
   summary: string;
-  facts: [label: string, value: string][];
+  proof: string;
 }
 
 export interface Project {
@@ -36,8 +36,9 @@ export interface Plugin {
   summary: string;
   install: string;
   worksIn: string;
-  logo: string;
+  icon: 'pen' | 'seal';
   page: string;
+  code: string;
 }
 
 const GH = 'https://github.com/syed-imadulla';
@@ -51,10 +52,7 @@ export const flova: FeaturedProject = {
   code: `${GH}/FLOVA`,
   image: '/projects/flova.webp',
   imageAlt: 'FLOVA listening to someone say what they earned and spent',
-  facts: [
-    ['My part', 'Team lead, backend and AI agents'],
-    ['Proof', '16 releases in its first month'],
-  ],
+  proof: '16 releases in its first month',
 };
 
 export const cts: FeaturedProject = {
@@ -66,10 +64,7 @@ export const cts: FeaturedProject = {
   code: 'https://github.com/safiya-18/Chaos_To_Solution',
   image: '/projects/cts.webp',
   imageAlt: 'Chaos to Solution asking a team to select one of eight themes',
-  facts: [
-    ['My part', 'The idea, the AI layer and the backend, with Safiya'],
-    ['Proof', 'About 63 teams used it at a live event'],
-  ],
+  proof: 'Used by about 63 teams at an event',
 };
 
 export const tender: FeaturedProject = {
@@ -81,10 +76,7 @@ export const tender: FeaturedProject = {
   code: `${GH}/Tender-saathi`,
   image: '/projects/tender-saathi.webp',
   imageAlt: 'Tender Saathi asking what tender to check',
-  facts: [
-    ['My part', 'The search, the safety rules and the evaluation'],
-    ['Proof', 'Searches 23,510 standards'],
-  ],
+  proof: 'Searches 23,510 standards',
 };
 
 export const praroha: ProjectInfo = {
@@ -163,75 +155,71 @@ export const cheatsheets: ProjectInfo = {
   imageAlt: 'CheatsheetsHub with sticky notes for C, C++, Python and JavaScript',
 };
 
-/** Each number can be checked at its link. */
-export const highlights: { number: string; text: string; href: string }[] = [
-  { number: '~63', text: 'teams used my app at a live event', href: '/projects/chaos-to-solution/' },
-  { number: '16', text: 'FLOVA releases in one month', href: 'https://github.com/syed-imadulla/FLOVA/releases' },
-  { number: '10', text: 'open source pull requests merged', href: '/#experience' },
-  { number: '9.40', text: 'CGPA out of 10', href: '/#experience' },
-];
-
 const GSSOC_PRS = 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests';
 
-export const experience: { when: string; title: string; text: string; href?: string }[] = [
-  { when: 'Nov 2026 to now', title: 'FLOVA', text: 'Led four people at The Big Hack 2.0, a 24-hour hackathon, then took it to a released Android app.', href: flova.page },
-  { when: 'Oct to Nov 2026', title: 'IEEE Computer Society student branch', text: 'Built the challenge app for a live college event.', href: cts.page },
-  { when: 'Sep to Oct 2026', title: 'Smart India Hackathon', text: 'Built Tender Saathi for problem SIH26108.', href: tender.page },
-  { when: 'Jul to Oct 2025', title: 'GirlScript Summer of Code and Hacktoberfest', text: '10 pull requests merged in GSSoC. Super Contributor in Hacktoberfest.', href: GSSOC_PRS },
-  { when: '2024 to 2028', title: 'B.E. in Computer Science, SJCIT', text: 'CGPA 9.40 out of 10.' },
+/** Newest first. Each result can be checked at its link. */
+export const experience: { event: string; role: string; when: string; text: string; result: string; href: string }[] = [
+  { event: 'The Big Hack 2.0', role: 'Team lead', when: 'Nov 2026 to now', text: 'Led four people for 24 hours and built FLOVA. I kept going after the event.', result: '16 releases in a month', href: flova.page },
+  { event: 'IEEE Computer Society', role: 'Idea and backend', when: 'Oct to Nov 2026', text: 'Built the challenge app for our student branch’s live event.', result: 'Used by ~63 teams', href: cts.page },
+  { event: 'Smart India Hackathon', role: 'Search and testing', when: 'Sep to Oct 2026', text: 'Built Tender Saathi for problem SIH26108.', result: '23,510 standards searchable', href: tender.page },
+  { event: 'GirlScript Summer of Code', role: 'Contributor', when: 'Jul to Oct 2025', text: 'UI fixes in two projects. Super Contributor in Hacktoberfest too.', result: '10 pull requests merged', href: GSSOC_PRS },
 ];
 
-/** Only tools that a project on this site really uses. Checked against each repository. */
-export const stack: { name: string; job: string; tools: { name: string; usedIn: ProjectInfo[] }[] }[] = [
+/** Only tools that a project on this site really uses. The label is what fits on the disk. */
+export const stack: { name: string; job: string; label: [string, string]; tools: { name: string; usedIn: ProjectInfo[] }[] }[] = [
   {
     name: 'Interface',
-    job: 'What people see and touch',
+    job: 'What people see and touch.',
+    label: ['React, TypeScript', 'Tailwind CSS'],
     tools: [
-      { name: 'React', usedIn: [flova, cts, tender, praroha, saveit, gitsync, pebloTv] },
-      { name: 'TypeScript', usedIn: [flova, tender, praroha, saveit, gitsync] },
-      { name: 'Tailwind CSS', usedIn: [flova, cts, praroha, saveit, gitsync, studyflow] },
-    ],
-  },
-  {
-    name: 'Backend',
-    job: 'Rules, APIs and checks',
-    tools: [
-      { name: 'Node.js', usedIn: [cts, saveit, gitsync, studyflow] },
-      { name: 'Express', usedIn: [cts, saveit, gitsync, studyflow] },
-      { name: 'Edge Functions', usedIn: [flova] },
-      { name: 'Python', usedIn: [tender, praroha, pebloTv, humanTouch, hackKit] },
-      { name: 'FastAPI', usedIn: [praroha, pebloTv] },
-      { name: 'Flask', usedIn: [tender] },
-    ],
-  },
-  {
-    name: 'Data',
-    job: 'Where the truth is kept',
-    tools: [
-      { name: 'PostgreSQL', usedIn: [flova, praroha, pebloTv] },
-      { name: 'Supabase', usedIn: [flova, praroha] },
-      { name: 'MongoDB', usedIn: [cts, saveit, studyflow] },
-      { name: 'SQLite', usedIn: [tender] },
+      { name: 'React', usedIn: [flova, cts] },
+      { name: 'TypeScript', usedIn: [flova, tender] },
+      { name: 'Tailwind CSS', usedIn: [flova, cts] },
     ],
   },
   {
     name: 'AI',
-    job: 'Suggests, never decides alone',
+    job: 'Suggests. Never decides alone.',
+    label: ['Groq, Gemini', 'Whisper, agents'],
     tools: [
-      { name: 'Groq', usedIn: [flova, cts, saveit] },
-      { name: 'Gemini', usedIn: [cts, praroha, saveit] },
+      { name: 'Groq', usedIn: [flova, cts] },
+      { name: 'Gemini', usedIn: [cts, praroha] },
       { name: 'Whisper', usedIn: [flova, saveit] },
       { name: 'Embeddings', usedIn: [tender] },
       { name: 'AI agents', usedIn: [flova, hackKit] },
     ],
   },
   {
-    name: 'Shipping',
-    job: 'From my laptop to real users',
+    name: 'Backend',
+    job: 'Rules, APIs and checks.',
+    label: ['Node.js, Express', 'Python, FastAPI'],
     tools: [
-      { name: 'Docker', usedIn: [tender, praroha, gitsync, pebloTv] },
-      { name: 'GitHub Actions', usedIn: [flova, cts, pebloTv, humanTouch, hackKit] },
-      { name: 'Vercel', usedIn: [flova, cts, tender, praroha, humanTouch] },
+      { name: 'Node.js', usedIn: [cts, saveit] },
+      { name: 'Express', usedIn: [cts, saveit] },
+      { name: 'Python', usedIn: [tender, praroha] },
+      { name: 'FastAPI', usedIn: [praroha, pebloTv] },
+      { name: 'Edge Functions', usedIn: [flova] },
+    ],
+  },
+  {
+    name: 'Data',
+    job: 'Where the truth is kept.',
+    label: ['PostgreSQL', 'MongoDB, SQLite'],
+    tools: [
+      { name: 'PostgreSQL', usedIn: [flova, praroha] },
+      { name: 'Supabase', usedIn: [flova, praroha] },
+      { name: 'MongoDB', usedIn: [cts, saveit] },
+      { name: 'SQLite', usedIn: [tender] },
+    ],
+  },
+  {
+    name: 'Shipping',
+    job: 'From my laptop to real users.',
+    label: ['Docker, Vercel', 'GitHub Actions'],
+    tools: [
+      { name: 'Docker', usedIn: [tender, praroha] },
+      { name: 'GitHub Actions', usedIn: [flova, cts] },
+      { name: 'Vercel', usedIn: [flova, cts] },
       { name: 'Azure', usedIn: [praroha] },
       { name: 'Android', usedIn: [flova] },
     ],
@@ -245,8 +233,9 @@ export const plugins: Plugin[] = [
     summary: 'Cuts filler from AI-sounding drafts and keeps your facts and your voice.',
     install: 'npx skills add syed-imadulla/Human-Touch',
     worksIn: 'Works in Claude, ChatGPT, Antigravity and Codex',
-    logo: '/projects/human-touch.webp',
+    icon: 'pen',
     page: humanTouch.page,
+    code: humanTouch.code,
   },
   {
     name: 'Hack Kit',
@@ -254,8 +243,9 @@ export const plugins: Plugin[] = [
     summary: 'A hackathon teammate that puts your idea on trial before the judges do.',
     install: 'npx github:syed-imadulla/hack-kit',
     worksIn: 'Works in Claude, ChatGPT and Antigravity',
-    logo: '/projects/hack-kit.webp',
+    icon: 'seal',
     page: hackKit.page,
+    code: hackKit.code,
   },
 ];
 
