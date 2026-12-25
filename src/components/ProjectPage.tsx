@@ -105,3 +105,23 @@ export function Systems({ items }: { items: { job: string; how: string; name: st
     </dl>
   );
 }
+
+export interface Deed { what: string; how: string; result: string }
+
+/** The lead section of a project page: what I did, how I did it, and what came of it. */
+export function MyWork({ role, items }: { role: string; items: Deed[] }) {
+  return (
+    <section className="my-work">
+      <div className="my-work-head"><h2>What I did</h2><p>{role}</p></div>
+      <ol>
+        {items.map((item) => (
+          <li key={item.what}>
+            <h3>{item.what}</h3>
+            <p>{item.how}</p>
+            <p className="result">{item.result}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

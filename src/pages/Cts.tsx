@@ -1,4 +1,4 @@
-import { Facts, Flow, NextProblem, ProjectTop, Step, Systems, Team, Workflow } from '../components/ProjectPage';
+import { Facts, Flow, MyWork, NextProblem, ProjectTop, Step, Systems, Team, Workflow } from '../components/ProjectPage';
 import { cts, tender } from '../data/projects';
 
 export function Cts() {
@@ -15,6 +15,14 @@ export function Cts() {
           ['Status', 'Completed'],
         ]} />
       </div>
+
+      <MyWork role="I came up with the format and built the parts that make every challenge different, fair and safe to use live." items={[
+        { what: 'Came up with the format', how: 'One problem, one restriction and one resource. Changing any one of them changes the whole challenge.', result: 'Used by about 63 teams' },
+        { what: 'Stopped the AI repeating itself', how: 'I compared the kind of problem and the method, not only the words, and made the AI try again when two were too close.', result: 'No two teams can get an exact copy' },
+        { what: 'Found why good challenges were blocked', how: 'I traced it to the checker, which missed the word “no” in front of a banned phrase, and made it read the whole context.', result: 'AI challenges came through again' },
+        { what: 'Made it safe to run live', how: 'I added a guarded check for every link, a shared event timer and team records that survive a restart.', result: 'One 4-hour clock for the whole hall' },
+        { what: 'Put it online with automatic tests', how: 'I set up the live version and made the tests run on every change.', result: '373 tests passed on the last big fix' },
+      ]} />
 
       <h2 className="built">How it was built</h2>
 

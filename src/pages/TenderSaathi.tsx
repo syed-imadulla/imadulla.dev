@@ -1,4 +1,4 @@
-import { Facts, NextProblem, ProjectTop, Step, Systems, Workflow } from '../components/ProjectPage';
+import { Facts, MyWork, NextProblem, ProjectTop, Step, Systems, Workflow } from '../components/ProjectPage';
 import { flova, tender } from '../data/projects';
 
 export function TenderSaathi() {
@@ -15,6 +15,14 @@ export function TenderSaathi() {
           ['Works offline', 'Yes, with a local database'],
         ]} />
       </div>
+
+      <MyWork role="I built the system from reading the document to the final report, and wrote down honestly where it stops." items={[
+        { what: 'Built the search', how: 'I combined exact-word search with search by meaning, because tenders and standards describe the same thing differently.', result: 'Searches 23,510 records' },
+        { what: 'Taught it to say no', how: 'I added safety rules that reject impossible matches and leave payment terms alone, instead of forcing an answer.', result: 'It asks when details are missing' },
+        { what: 'Made the evidence visible', how: 'Each suggestion is labelled by how strong its proof is, so an officer knows what still needs checking.', result: 'Three clear evidence levels' },
+        { what: 'Mapped related standards', how: 'I built an interactive graph from a standard to its test methods and installation guides.', result: '197 verified links' },
+        { what: 'Tested it hard', how: 'I kept software tests separate from accuracy, and published the limits of both.', result: '831 automated tests' },
+      ]} />
 
       <h2 className="built">How it was built</h2>
 

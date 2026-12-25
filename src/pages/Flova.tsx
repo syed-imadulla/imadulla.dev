@@ -1,5 +1,5 @@
 import { AgentMap } from '../components/AgentMap';
-import { Facts, NextProblem, ProjectTop, Step, Systems, Team, Workflow } from '../components/ProjectPage';
+import { Facts, MyWork, NextProblem, ProjectTop, Step, Systems, Team, Workflow } from '../components/ProjectPage';
 import { cts, flova } from '../data/projects';
 
 const SCREENS = [
@@ -24,6 +24,15 @@ export function Flova() {
           ['AI design', 'Five specialist agents and a number checker'],
         ]} />
       </div>
+
+      <MyWork role="I led the team, built the backend, and have developed FLOVA from a hackathon project into a released app." items={[
+        { what: 'Built the backend and its safety rules', how: 'I put the privacy rules inside the database, so each record opens only for its owner. Saving the same entry twice can’t create a copy.', result: '269 checks guard the database' },
+        { what: 'Designed the AI agents', how: 'I split one big AI job into a router, five specialists and a number checker, instead of trusting one model with everything.', result: 'Answers with made-up numbers are thrown out' },
+        { what: 'Made voice work for real speech', how: 'People mix languages and leave things out. I made it ask one question at a time and use only what was said.', result: 'Works in five languages' },
+        { what: 'Rethought the daily number', how: 'I changed “what is left” into a clear limit for the day, and made bills save up a little every day instead of all at once.', result: 'Every rupee in the number can be explained' },
+        { what: 'Redesigned the app', how: 'I reworked the screens around one question, “what can I spend today?”, and made them fit small phones.', result: 'More than 20 screens' },
+        { what: 'Shipped it, then kept shipping', how: 'I took it from a website to a signed Android app with reminders and home screen widgets. Every change is tested before release.', result: '16 releases in the first month' },
+      ]} />
 
       <h2 className="built">How it was built</h2>
 

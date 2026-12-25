@@ -115,6 +115,14 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .boot::backdrop { background: rgb(11 31 36 / .82); }
 .boot .terminal-body { min-height: 150px; }
 
+.highlights { padding-bottom: 84px; }
+.highlights ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--ink); box-shadow: 10px 10px 0 var(--coral); }
+.highlights li + li { border-left: 1px solid var(--edge); }
+.highlights a { display: block; height: 100%; padding: 22px 24px 24px; color: var(--paper); text-decoration: none; line-height: 1.4; }
+.highlights a:hover span { text-decoration: underline; }
+.highlights a:focus-visible { outline-color: var(--yellow); outline-offset: -5px; }
+.highlights strong { display: block; font: 700 52px/1 var(--font-title); color: var(--yellow); margin-bottom: 8px; }
+
 /* Featured work */
 .work { padding-bottom: 96px; }
 .project-card img { width: 100%; object-fit: cover; }
@@ -157,9 +165,18 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .copy-command code { flex: 1; min-width: 0; padding: 13px 14px; font: inherit; overflow-x: auto; white-space: nowrap; }
 .copy-command button { background: var(--yellow); color: var(--ink); border: 0; padding: 0 16px; min-width: 88px; font-weight: 600; }
 
-.about { padding-block: 64px 24px; display: grid; grid-template-columns: 1fr 2fr; gap: 20px 64px; }
-.about p + p { margin-top: 14px; }
-.about div { font-size: 18px; max-width: 40em; }
+.experience { padding-block: 0 96px; display: grid; grid-template-columns: 1fr 2.4fr; gap: 24px 56px; }
+.experience li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 28px; padding: 18px 0; border-top: 1px dashed var(--edge); }
+.experience li:first-child { border-top: 0; padding-top: 6px; }
+.experience .when { font: 400 15px/1.7 var(--font-mono); }
+.experience h3 { font-size: 22px; margin-bottom: 4px; }
+.experience h3 a { color: inherit; text-decoration-thickness: 2px; }
+.experience h3 a:hover { color: var(--link); }
+.about { padding-block: 64px 40px; }
+.about ul { margin: 30px 0 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.about li { border-top: 4px solid var(--ink); padding-top: 16px; }
+.about h3 { font-size: 24px; margin-bottom: 8px; }
+.tools { margin-bottom: 28px; max-width: 52em; }
 .play { padding-block: 48px 72px; display: grid; grid-template-columns: 1fr 2fr; gap: 28px 64px; align-items: start; }
 .play p { margin: 12px 0 20px; }
 .play-game { min-width: 0; }
@@ -179,6 +196,17 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .facts div + div { border-top: 1px dashed var(--edge); }
 .facts dt { font-size: 15px; }
 .facts dd { font-weight: 600; font-size: 18px; line-height: 1.35; }
+
+.my-work { margin-top: 72px; }
+.my-work-head { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 48px; align-items: end; }
+.my-work-head p { font-size: 20px; line-height: 1.45; }
+.my-work ol { margin-top: 30px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px; }
+.my-work li { grid-column: span 2; display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 22px 22px 0; }
+.my-work ol:has(li:nth-child(5):last-child) li:nth-child(n + 4) { grid-column: span 3; }
+.my-work li h3 { font-size: 24px; margin-bottom: 9px; }
+.my-work li p { font-size: 16.5px; }
+.my-work li .result { margin: auto -22px 0; padding: 12px 22px; background: var(--ink); color: var(--yellow); font-weight: 600; }
+.my-work li p:not(.result) { padding-bottom: 20px; }
 
 .built { margin: 72px 0 24px; }
 .step { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 10px 40px; padding: 30px 0; border-top: 1px dashed var(--edge); }
@@ -271,11 +299,16 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .nothing { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 
 @media (max-width: 1040px) {
+  .my-work ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .my-work li, .my-work ol:has(li:nth-child(5):last-child) li:nth-child(n + 4) { grid-column: auto; }
+  .highlights ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .highlights li:nth-child(3) { border-left: 0; }
+  .highlights li:nth-child(n + 3) { border-top: 1px solid var(--edge); }
   .team-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
-  .project-card-wide, .work-pair, .project-media, .about, .play { grid-template-columns: minmax(0, 1fr); }
+  .project-card-wide, .work-pair, .project-media, .experience, .about ul, .my-work-head, .play { grid-template-columns: minmax(0, 1fr); }
   .project-card-wide > img { height: 260px; min-height: 0; border-right: 0; border-bottom: 2px solid var(--ink); }
   .step { grid-template-columns: minmax(0, 1fr); }
   .habits li, .systems div { grid-template-columns: minmax(0, 1fr); }
@@ -288,7 +321,8 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   .card, .workflow { box-shadow: 6px 6px 0 var(--ink); }
   .site-header-row { padding-block: 4px 6px; }
   .logo { font-size: 16px; }
-  .site-header nav { gap: 0 20px; font-size: 14px; }
+  .site-header nav { gap: 0 18px; font-size: 14px; }
+  .site-header nav .nav-wide { display: none; }
   .hero { padding-block: 20px 56px; }
   .hero-frame { padding: 28px 0 0; }
   .corner { display: none; }
@@ -306,7 +340,11 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   .btn { padding: 12px 16px; }
   .screens { grid-template-columns: repeat(3, 62%); overflow-x: auto; padding-bottom: 8px; }
   .step-body { font-size: 17px; }
-  .team, .team-4 { grid-template-columns: minmax(0, 1fr); }
+  .team, .team-4, .my-work ol { grid-template-columns: minmax(0, 1fr); }
+  .experience li { grid-template-columns: minmax(0, 1fr); }
+  .highlights a { padding: 16px; font-size: 15px; }
+  .highlights strong { font-size: 40px; }
+  .highlights ul { box-shadow: 6px 6px 0 var(--coral); }
   .agent-map > li { padding: 14px 16px; }
   .agent-group ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .habits dl div { grid-template-columns: 112px 1fr; }

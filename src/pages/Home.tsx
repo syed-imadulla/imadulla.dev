@@ -4,7 +4,7 @@ import { CopyCommand } from '../components/CopyCommand';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
 import { PlayBreak } from '../components/PlayBreak';
 import { Terminal } from '../components/Terminal';
-import { cts, flova, habits, plugins, tender, type FeaturedProject } from '../data/projects';
+import { abilities, cts, experience, flova, habits, highlights, plugins, tender, type FeaturedProject } from '../data/projects';
 import { SITE } from '../data/site';
 
 function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boolean }) {
@@ -43,7 +43,7 @@ export function Home() {
           <div className="hero-text">
             <h1>Syed<br />Imadulla</h1>
             <p className="hero-role">Full-stack developer, CS class of 2028, Karnataka</p>
-            <p className="hero-line">I build working apps and AI tools. Each project shows the problem, what broke and how I fixed it.</p>
+            <p className="hero-line">I build AI products people can trust, and take them from an idea to a released app. Open to internships.</p>
             <div className="actions">
               <a className="btn btn-main" href="#work">See my projects</a>
               <a className="btn" href={SITE.resume}>Read my resume</a>
@@ -56,14 +56,32 @@ export function Home() {
         </div>
       </section>
 
+      <section className="wrap highlights" aria-label="Highlights">
+        <ul>
+          {highlights.map((item) => <li key={item.number}><a href={item.href}><strong>{item.number}</strong><span>{item.text}</span></a></li>)}
+        </ul>
+      </section>
+
       <section id="work" className="wrap work">
-        <h2>Three problems I worked on</h2>
+        <h2>Three products, all live</h2>
         <ProjectCard project={flova} wide />
         <div className="work-pair">
           <ProjectCard project={cts} />
           <ProjectCard project={tender} />
         </div>
         <p className="more"><a href="/projects/">See all my projects</a></p>
+      </section>
+
+      <section id="experience" className="wrap experience">
+        <h2>Experience</h2>
+        <ol>
+          {experience.map((item) => (
+            <li key={item.title}>
+              <span className="when">{item.when}</span>
+              <div><h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3><p>{item.text}</p></div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="habits" className="wrap habits">
@@ -103,12 +121,12 @@ export function Home() {
       <svg className="torn torn-flip" aria-hidden="true" viewBox="0 0 1280 26" preserveAspectRatio="none"><path d={TORN} /></svg>
 
       <section id="about" className="wrap about">
-        <h2>About me</h2>
-        <div>
-          <p>I’m a Computer Science student at SJC Institute of Technology in Karnataka, graduating in 2028. I like starting from a problem someone really has, then building the whole thing, from the database to the screen.</p>
-          <p>Lately that means AI products that have to be right: voice apps, multi-agent systems and search over real documents. I pick the tools to fit the problem.</p>
-          <p>I’m open to internships. <a href={`mailto:${SITE.email}`}>Email me</a> if you have one in mind.</p>
-        </div>
+        <h2>What I can do for a team</h2>
+        <ul>
+          {abilities.map((ability) => <li key={ability.title}><h3>{ability.title}</h3><p>{ability.text}</p></li>)}
+        </ul>
+        <p className="tools"><strong>Tools I’ve shipped with:</strong> React, TypeScript, Node.js, Python, PostgreSQL, Supabase, MongoDB, Docker, GitHub Actions and Android builds with Capacitor.</p>
+        <p className="actions"><a className="btn btn-main" href={`mailto:${SITE.email}`}>Email me about an internship</a><a className="btn" href={SITE.resume}>Read my resume</a></p>
       </section>
 
       <PlayBreak />

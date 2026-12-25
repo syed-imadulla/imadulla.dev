@@ -10,7 +10,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <a className="logo" href="/">SYED <span>_</span> IMADULLA</a>
           <nav aria-label="Main">
             <a href="/projects/">Projects</a>
-            <a href="/#plugins">Plugins</a>
+            <a href="/#experience">Experience</a>
+            <a className="nav-wide" href="/#plugins">Plugins</a>
             <a href="#contact">Contact</a>
             <a className="nav-resume" href={SITE.resume}>Resume</a>
           </nav>

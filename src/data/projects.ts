@@ -47,7 +47,7 @@ export const flova: FeaturedProject = {
   imageAlt: 'FLOVA listening to someone say what they earned and spent',
   facts: [
     ['Team', 'Atharva, Supriya, Uday and me'],
-    ['My part', 'Led the idea, built the backend, still developing it'],
+    ['My part', 'Team lead. Built the backend and AI agents, and shipped 16 releases'],
     ['Status', 'From a 24-hour hackathon to an Android app'],
   ],
 };
@@ -63,7 +63,7 @@ export const cts: FeaturedProject = {
   imageAlt: 'Chaos to Solution asking a team to select one of eight themes',
   facts: [
     ['Team', 'Safiya and me'],
-    ['My part', 'The idea, and the system that keeps challenges different'],
+    ['My part', 'The idea, and the AI system that keeps every challenge different'],
     ['Used by', 'About 63 teams at a college event'],
   ],
 };
@@ -79,10 +79,34 @@ export const tender: FeaturedProject = {
   imageAlt: 'Tender Saathi asking what tender to check',
   facts: [
     ['Built for', 'Smart India Hackathon problem SIH26108'],
-    ['Searches', 'Over 23,000 Indian Standards records'],
-    ['Not yet', 'Full clause text covers only 13 standards'],
+    ['My part', 'The search, the safety rules and the evidence checks'],
+    ['Scale', 'Searches 23,510 Indian Standards records'],
   ],
 };
+
+/** Each number can be checked at its link. */
+export const highlights: { number: string; text: string; href: string }[] = [
+  { number: '~63', text: 'teams used my hackathon app at one live event', href: '/projects/chaos-to-solution/' },
+  { number: '16', text: 'releases of FLOVA in its first month', href: 'https://github.com/syed-imadulla/FLOVA/releases' },
+  { number: '10', text: 'pull requests merged into open source projects in GSSoC 2025', href: 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests' },
+  { number: '9.40', text: 'CGPA in Computer Science, SJCIT', href: '/#experience' },
+];
+
+export const experience: { when: string; title: string; text: string; href?: string }[] = [
+  { when: 'Nov 2026 to now', title: 'Lead developer, FLOVA', text: 'Led a team of four at The Big Hack 2.0, a 24-hour hackathon, then took the project to a released Android app.', href: '/projects/flova/' },
+  { when: 'Oct to Nov 2026', title: 'Chaos to Solution, IEEE Computer Society student branch', text: 'Built the challenge generator for a college event with one teammate. About 63 teams used it live.', href: '/projects/chaos-to-solution/' },
+  { when: 'Sep to Oct 2026', title: 'Tender Saathi, Smart India Hackathon', text: 'Built an evidence-first search over Indian Standards for problem SIH26108.', href: '/projects/tender-saathi/' },
+  { when: '2026', title: 'TCS TechBytes', text: 'Represented SJCIT at the statewide engineering IT quiz.' },
+  { when: 'Oct 2025', title: 'Hacktoberfest', text: 'Earned Super Contributor for open source pull requests.' },
+  { when: 'Jul to Oct 2025', title: 'GirlScript Summer of Code', text: 'Had 10 pull requests merged across two community projects, fixing navigation, forms and layout.', href: 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests' },
+  { when: '2024 to 2028', title: 'B.E. in Computer Science, SJCIT', text: 'SJC Institute of Technology, Karnataka. CGPA 9.40 out of 10.' },
+];
+
+export const abilities: { title: string; text: string }[] = [
+  { title: 'Take a product from idea to release', text: 'Database, server, screens, a signed app and the fixes that follow.' },
+  { title: 'Build AI people can trust', text: 'Agents, voice, search over real documents, and checks that catch the AI’s mistakes.' },
+  { title: 'Lead a small team', text: 'Pick the problem, split the work, and keep everyone’s code fitting together.' },
+];
 
 /** Engineering habits that show up in every featured project. */
 export const habits: { title: string; text: string; proof: [project: string, example: string][] }[] = [
