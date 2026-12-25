@@ -78,7 +78,9 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .logo .logo-tilde { font: 600 18px/1 var(--font-mono); }
 .logo:hover { color: #fff; transform: scale(1.03); }
 /* The menu: keyboard keys. The one for the current section stays pressed and lit */
-.site-header nav { display: flex; flex-wrap: wrap; gap: 9px; font: 400 16px/1 'Share Tech Mono', var(--font-mono); -webkit-text-stroke: .3px; }
+.site-header nav { font: 400 16px/1 'Share Tech Mono', var(--font-mono); -webkit-text-stroke: .3px; }
+.menu-keys { display: flex; gap: 9px; }
+.key-cap.menu-button { display: none; }
 .key-cap { display: grid; place-items: center; height: 38px; padding: 0 13px; background: #dfe9e4; color: var(--ink); border: 3px solid #020709; border-radius: 7px; box-shadow: 0 5px 0 #020709, inset 0 -4px 0 #b3c6be; transform: translateY(-3px); text-decoration: none; transition: transform .08s, box-shadow .08s, background .08s; }
 .key-cap:hover { background: #fff; color: var(--ink); }
 .key-cap:active, .key-cap[aria-current] { transform: translateY(1px); box-shadow: 0 1px 0 #020709, inset 0 0 0 #b3c6be; }
@@ -446,14 +448,9 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   body { font-size: 16px; }
   .wrap { padding-inline: 20px; }
   .card, .decisions li { box-shadow: 6px 6px 0 var(--ink); }
-  .site-header-row { padding-block: 4px 6px; }
   .logo { font-size: 16px; }
-  [id] { scroll-margin-top: 24px; }
-  .site-header { position: static; }
-  .site-header nav { gap: 7px; font-size: 15px; }
-  .key-cap { height: 36px; padding: 0 10px; }
-  .site-header nav .nav-wide { display: none; }
-  .hero { min-height: calc(100svh - 99px); padding: 40px 20px 10px; }
+  [id] { scroll-margin-top: 80px; }
+  .hero { min-height: calc(100svh - 64px); padding: 40px 20px 10px; }
   .hero-grid { gap: 14px; }
   .corner { inset: 14px; }
   .corner::before { width: 20px; height: 20px; }
@@ -478,7 +475,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   .cart-art svg { width: 58px; }
   .cart-text { padding: 14px; }
   .cart h3 { font-size: 24px; }
-  .screen { scroll-margin-top: 0; }
+  .screen { scroll-margin-top: 30px; }
   .machine { padding: 12px 12px 0; box-shadow: 6px 6px 0 #020709; }
   .machine-screen { padding: 16px; font-size: 15px; min-height: 365px; }
   .machine-screen li { grid-template-columns: 7.6em 1fr; }
@@ -534,17 +531,25 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-@media (max-width: 900px) {
-  .site-header-row { padding-bottom: 12px; }
+/* Small screens: one hamburger key, and the menu drops down as a small keyboard */
+@media (max-width: 1050px) {
+  .site-header-row { flex-wrap: nowrap; min-height: 64px; }
+  .key-cap.menu-button { display: grid; width: 52px; height: 42px; padding: 0; }
+  .key-cap.menu-button[aria-expanded='true'] { transform: translateY(1px); background: var(--yellow); box-shadow: 0 1px 0 #020709; }
+  .menu-keys { position: absolute; top: 100%; left: 0; right: 0; display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; padding: 14px 24px 26px; background: var(--ink); border-bottom: 4px solid #020709; box-shadow: 0 14px 24px rgb(2 7 9 / .35); }
+  .menu-keys.open { display: grid; animation: menu-drops .16s ease-out; }
+  .menu-keys .key-cap { height: 50px; font-size: 18px; }
+  .menu-keys .key-resume { grid-column: 1 / -1; }
 }
+@keyframes menu-drops { from { opacity: 0; transform: translateY(-10px); } }
 @media (max-width: 620px) {
   .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-facts div:nth-child(3) { border-left: 0; }
   .case-facts div:nth-child(n + 3) { border-top: 1px solid var(--edge); }
 }
 @media (max-width: 360px) {
-  .site-header nav { gap: 4px; font-size: 13px; }
-  .key-cap { padding: 0 5px; }
+  .site-header-row { gap: 12px; }
+  .logo { gap: 6px; font-size: 14px; letter-spacing: 1px; }
   .machine-chin { gap: 8px; }
   .machine-badge { font-size: 9px; }
   .machine-slot { width: 62px; flex: none; }

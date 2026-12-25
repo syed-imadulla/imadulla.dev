@@ -44,7 +44,7 @@ export function Home() {
             <p className="hero-hello">Hello, I’m</p>
             <h1>Syed Imadulla</h1>
             <p className="hero-role">Full-stack and AI developer</p>
-            <p className="hero-line">When a real problem has no good tool, I build one. That’s what engineering means to me. Open to internships and freelance work.</p>
+            <p className="hero-line">I look for problems that matter. If the right tool doesn’t exist, I build it. Open to internships and freelance work.</p>
             <div className="actions">
               <a className="btn btn-main" href="#projects">See my projects</a>
               <a className="btn" href={SITE.resume}>Read my resume</a>
