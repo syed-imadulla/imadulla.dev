@@ -8,6 +8,7 @@ const saveBest = (score: number) => { try { localStorage.setItem(BEST, String(sc
 /** A one-button console that plays stick-man. */
 export function GameConsole({ heading: Heading, onClose }: { heading: 'h1' | 'h2'; onClose?: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const consoleRef = useRef<HTMLDivElement>(null);
   const game = useRef<Game | null>(null);
   const [phase, setPhase] = useState<Phase>('waiting');
   const [score, setScore] = useState(0);
@@ -40,6 +41,10 @@ export function GameConsole({ heading: Heading, onClose }: { heading: 'h1' | 'h2
       if (!event.repeat) running.press();
     };
     const up = (event: KeyboardEvent) => { if (event.code === 'Space') running.release(); };
+    // Stops phones from treating a long hold as "select text" or opening a menu.
+    const held = [...consoleRef.current!.querySelectorAll('.console-screen, .console-button')];
+    const keep = (event: Event) => { if (event.cancelable) event.preventDefault(); };
+    held.forEach((element) => element.addEventListener('touchstart', keep, { passive: false }));
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     window.addEventListener('pointerup', running.release);
@@ -47,6 +52,7 @@ export function GameConsole({ heading: Heading, onClose }: { heading: 'h1' | 'h2
     window.addEventListener('blur', running.release);
     return () => {
       running.stop();
+      held.forEach((element) => element.removeEventListener('touchstart', keep));
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
       window.removeEventListener('pointerup', running.release);
@@ -59,7 +65,7 @@ export function GameConsole({ heading: Heading, onClose }: { heading: 'h1' | 'h2
   const over = phase === 'over';
 
   return (
-    <div className="console">
+    <div ref={consoleRef} className="console" onContextMenu={(event) => event.preventDefault()}>
       <div className="console-head">
         <Heading>Take a break</Heading>
         <dl className="console-score">
@@ -69,7 +75,7 @@ export function GameConsole({ heading: Heading, onClose }: { heading: 'h1' | 'h2
         {onClose && <button type="button" className="console-close" onClick={onClose} aria-label="Close the game"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg></button>}
       </div>
       <div className="console-face">
-        <div className="console-screen" onPointerDown={press} onContextMenu={(event) => event.preventDefault()}>
+        <div className="console-screen" onPointerDown={press}>
           <canvas ref={canvasRef} role="img" aria-label="Stick-man standing on a ledge with a gap in front of him" />
           {!started && <p className="console-note"><b>Help him cross.</b> Hold to grow the stick, let go to drop it.</p>}
           {perfects > 0 && !over && <p key={perfects} className="console-perfect">Perfect, +2</p>}
@@ -78,7 +84,7 @@ export function GameConsole({ heading: Heading, onClose }: { heading: 'h1' | 'h2
           </div>
         </div>
         <div className="console-side">
-          <button type="button" className="console-button" onPointerDown={press} onContextMenu={(event) => event.preventDefault()}>{over ? 'Again' : 'Hold'}</button>
+          <button type="button" className="console-button" onPointerDown={press}>{over ? 'Again' : 'Hold'}</button>
           <p>or the space bar</p>
           <span className="console-speaker" aria-hidden="true" />
         </div>

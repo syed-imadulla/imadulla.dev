@@ -10,7 +10,7 @@
 .console-score div { display: flex; align-items: baseline; gap: 10px; padding: 8px 12px; background: #0b1b1f; color: #b8ccc6; border-radius: 6px; }
 .console-score dd { min-width: 1.2em; text-align: right; font-size: 24px; color: var(--yellow); }
 .console-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--card); border: 3px solid #020709; border-radius: 50%; }
-.console-close:hover { background: var(--coral); }
+@media (hover: hover) { .console-close:hover { background: var(--coral); } }
 .console-face { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 26px; align-items: stretch; }
 .console-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 14px solid #0b1b1f; border-radius: 16px; background: #dcebe4; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
 .console-screen canvas { display: block; width: 100%; height: 100%; }
@@ -87,7 +87,7 @@ main:has(.lost) { display: grid; }
 @keyframes stick-dips { from { transform: rotate(9deg); } to { transform: rotate(13deg); } }
 .lost-play { position: absolute; left: 36%; top: 3%; min-height: 44px; padding: 4px 16px; background: var(--yellow); border: 3px solid #020709; box-shadow: 4px 4px 0 #020709; font: 700 18px/1.2 var(--font-title); }
 .lost-play::before { content: ''; position: absolute; left: -10px; bottom: 9px; width: 14px; height: 14px; background: inherit; border: solid #020709; border-width: 0 0 3px 3px; transform: rotate(45deg); }
-.lost-play:hover { background: var(--card); }
+@media (hover: hover) { .lost-play:hover { background: var(--card); } }
 @media (max-width: 860px) {
   .lost { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .lost-text { padding-bottom: 20px; }
@@ -123,4 +123,8 @@ main:has(.lost) { display: grid; }
   .invite-card { gap: 6px; padding-left: 8px; }
   .invite-card b { font-size: 14px; }
   .invite-card .btn { padding-inline: 9px; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .console-side p { display: none; }
 }
