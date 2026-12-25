@@ -1,4 +1,4 @@
-export type Kind = 'App' | 'Plugin' | 'Learning';
+export type Kind = 'App' | 'Plugin';
 export type Status = 'Live' | 'In progress' | 'Code only';
 
 export interface ProjectInfo {
@@ -145,16 +145,6 @@ export const pebloTv: ProjectInfo = {
   imageAlt: 'A show page in Peblo TV with placeholder artwork',
 };
 
-export const cheatsheets: ProjectInfo = {
-  name: 'CheatsheetsHub',
-  question: 'How do I write a pointer in C again?',
-  page: '/projects/cheatsheetshub/',
-  live: 'https://cheatsheetshub.netlify.app/',
-  code: `${GH}/CheetsheetsHub`,
-  image: '/projects/cheatsheetshub.webp',
-  imageAlt: 'CheatsheetsHub with sticky notes for C, C++, Python and JavaScript',
-};
-
 const GSSOC_PRS = 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests';
 
 /** Newest first. Each result can be checked at its link. */
@@ -260,5 +250,4 @@ export const allProjects: Project[] = [
   { name: 'SAVEit', summary: 'Turns saved reels into searchable notes', kind: 'App', status: 'In progress', info: saveit, tech: 'typescript ai' },
   { name: 'StudyFlow AI', summary: 'Study planner for students', kind: 'App', status: 'Code only', info: studyflow, tech: 'javascript node express mongodb ai' },
   { name: 'Peblo TV', summary: 'Streaming site with its own content manager', kind: 'App', status: 'Code only', info: pebloTv, tech: 'react fastapi postgresql python cms' },
-  { name: 'CheatsheetsHub', summary: 'Programming cheat sheets in one place', kind: 'Learning', status: 'Live', info: cheatsheets, tech: 'html css javascript' },
 ];

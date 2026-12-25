@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { SITE } from '../data/site';
 import { BackToTop } from './BackToTop';
+import { BreakTime } from './BreakTime';
 import { useReveal } from './useReveal';
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -25,6 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
       <main id="main">{children}</main>
       <BackToTop />
+      <BreakTime />
       <footer id="contact" className="band site-footer">
         <div className="wrap site-footer-row">
           <h2>Want to build something together?</h2>

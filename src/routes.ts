@@ -1,5 +1,5 @@
 import { createElement, type ComponentType } from 'react';
-import { cheatsheetsStudy, ctsStudy, flovaStudy, gitsyncStudy, hackKitStudy, humanTouchStudy, pebloTvStudy, prarohaStudy, saveitStudy, studyflowStudy, tenderStudy, type CaseStudy } from './data/caseStudies';
+import { ctsStudy, flovaStudy, gitsyncStudy, hackKitStudy, humanTouchStudy, pebloTvStudy, prarohaStudy, saveitStudy, studyflowStudy, tenderStudy, type CaseStudy } from './data/caseStudies';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
@@ -32,8 +32,7 @@ export const routes: Route[] = [
   projectRoute(saveitStudy, 'saveit'),
   projectRoute(studyflowStudy, 'studyflow-ai'),
   projectRoute(pebloTvStudy, 'peblo-tv'),
-  projectRoute(cheatsheetsStudy, 'cheatsheetshub'),
-  { path: '/play/', Page: Play, image: '/share/home.png', title: 'Stick-man | Syed Imadulla', description: 'A small stick-man game.' },
+  { path: '/play/', Page: Play, image: '/share/home.png', title: 'Take a break | Syed Imadulla', description: 'A one-button stick-man game.' },
 ];
 
 export const notFound: Route = { path: '/404', Page: NotFound, image: '/share/home.png', title: 'Page not found | Syed Imadulla', description: 'This page does not exist.' };

@@ -1,4 +1,4 @@
-import { cheatsheets, cts, flova, gitsync, hackKit, humanTouch, pebloTv, praroha, saveit, studyflow, tender, type ProjectInfo } from './projects';
+import { cts, flova, gitsync, hackKit, humanTouch, pebloTv, praroha, saveit, studyflow, tender, type ProjectInfo } from './projects';
 
 export interface Decision { title: string; why: string; instead: string; cost: string }
 
@@ -573,54 +573,5 @@ export const pebloTvStudy: CaseStudy = {
   tested: '28 backend and 8 viewer tests. One of them publishes twice and expects identical files.',
   limit: 'It isn’t hosted online, and search reads the whole file, so it suits about 1,000 shows.',
   people: [['Syed Imadulla', 'Everything: API, editor, viewer and Docker setup']],
-  next: cheatsheets,
-};
-
-export const cheatsheetsStudy: CaseStudy = {
-  project: cheatsheets,
-  liveLabel: 'Open CheatsheetsHub',
-  intro: 'Short notes for C, C++ and Git, laid out like sticky notes. One of my first websites.',
-  facts: [
-    ['My role', 'Solo'],
-    ['Type', 'Learning project'],
-    ['Built', 'August to November 2025'],
-    ['Stack', 'HTML, CSS, JavaScript, Firebase'],
-  ],
-  problem: 'Syntax for C, C++ and Git is easy to forget and slow to search for. Here each topic is one small note that is quick to find and easy to print.',
-  flow: [
-    { name: 'Home', detail: 'pick a language' },
-    { name: 'Sheet', detail: 'one page for each', key: true },
-    { name: 'Notes', detail: 'one topic, one example' },
-    { name: 'Print', detail: 'its own page layout' },
-    { name: 'Sign in', detail: 'optional' },
-  ],
-  whenItFails: 'The sheets are plain pages, so they still open if the sign-in service is down.',
-  decisions: [
-    {
-      title: 'Plain pages, no build step',
-      why: 'Each sheet is one HTML file. It opens fast and was easy to publish while I was learning.',
-      instead: 'Starting with a framework',
-      cost: 'The menu is copied into every page.',
-    },
-    {
-      title: 'Designed for paper too',
-      why: 'Print rules remove the tilt and set the layout for portrait and landscape.',
-      instead: 'Printing the screen as it is',
-      cost: 'Two layouts to keep working.',
-    },
-    {
-      title: 'Firebase handles passwords',
-      why: 'Google runs the sign-in, so I never store a password myself.',
-      instead: 'Writing my own login',
-      cost: 'Sign-in depends on an outside service.',
-    },
-  ],
-  wouldChange: [
-    ['Fix the phone view first', 'The pages are missing the tag that fits them to a phone screen.'],
-    ['Keep notes as data', 'One template could then build every sheet, and the menu would live in one place.'],
-  ],
-  tested: 'By hand. There are no automated tests yet.',
-  limit: 'The Python and JavaScript links have no sheet yet.',
-  people: [['Syed Imadulla', 'Content, design and code']],
   next: flova,
 };

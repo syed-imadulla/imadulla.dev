@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { allProjects, cts, tender } from '../data/projects';
 import { SITE } from '../data/site';
+import { takeABreak } from './takeABreak';
 
 /** "flova", "tender-saathi" and so on, taken from each project's address. */
 const PAGES: Record<string, string> = Object.fromEntries(allProjects.map(({ info }) => [info.page.split('/')[2], info.page]));
@@ -28,7 +29,7 @@ function run(raw: string, replayBoot: () => void): string | null {
     case 'plugins': return go('/#plugins');
     case 'resume': return go(SITE.resume);
     case 'contact': return SITE.email;
-    case 'play': return go('/play/');
+    case 'play': takeABreak(); return 'Good luck.';
     case 'boot': replayBoot(); return 'Booting again.';
     case 'whoami': return 'A visitor. Welcome.';
     default: return `I don't know "${command}". Try: help`;
@@ -67,6 +68,7 @@ export function Terminal({ onReplayBoot }: { onReplayBoot: () => void }) {
           <li><a href="/projects/flova/">flova</a><span>live</span></li>
           <li><a href="/projects/chaos-to-solution/">cts</a><span>live</span></li>
           <li><a href="/projects/tender-saathi/">tender-saathi</a><span>live</span></li>
+          <li><button type="button" onClick={takeABreak}>play</button><span>a small game</span></li>
         </ul>
         <div aria-live="polite">
           {lines.map((line, i) => (
@@ -75,7 +77,7 @@ export function Terminal({ onReplayBoot }: { onReplayBoot: () => void }) {
         </div>
         <form onSubmit={submit}>
           <label htmlFor="terminal-input"><b aria-hidden="true">$</b><span className="sr-only">Type a command</span></label>
-          <input id="terminal-input" value={value} onChange={(e) => setValue(e.target.value)} placeholder="try: help" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+          <input id="terminal-input" value={value} onChange={(e) => setValue(e.target.value)} placeholder="try: play, or help" autoComplete="off" autoCapitalize="none" spellCheck={false} />
         </form>
       </div>
     </div>

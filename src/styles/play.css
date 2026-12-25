@@ -1,0 +1,68 @@
+/* Take a break: a one-button console, and stick-man who offers it */
+.play { min-height: calc(100svh - 72px); display: grid; place-items: center; padding-block: 24px 40px; }
+.console {
+  width: min(940px, 100%, 150svh - 200px); margin-inline: auto; padding: 16px 28px 26px; color: #020709; background: var(--yellow);
+  border: 4px solid #020709; border-radius: 26px 26px 60px 26px; box-shadow: inset 0 -9px 0 #e09f1c, 10px 10px 0 #020709;
+}
+.console-head { display: flex; align-items: center; gap: 12px 24px; min-height: 52px; margin-bottom: 14px; }
+.console h1, .console h2 { flex: 1; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); letter-spacing: -0.01em; }
+.console-score { display: flex; gap: 10px; font: 400 16px/1 'Share Tech Mono', var(--font-mono); }
+.console-score div { display: flex; align-items: baseline; gap: 10px; padding: 8px 12px; background: #0b1b1f; color: #b8ccc6; border-radius: 6px; }
+.console-score dd { min-width: 1.2em; text-align: right; font-size: 24px; color: var(--yellow); }
+.console-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--card); border: 3px solid #020709; border-radius: 50%; }
+.console-close:hover { background: var(--coral); }
+.console-face { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 26px; align-items: stretch; }
+.console-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 14px solid #0b1b1f; border-radius: 16px; background: #dcebe4; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.console-screen canvas { display: block; width: 100%; height: 100%; }
+.console-screen p { pointer-events: none; }
+.console-note { position: absolute; top: 8%; left: 50%; width: max-content; max-width: 88%; transform: translateX(-50%); padding: 10px 18px; background: var(--card); border: 3px solid #020709; box-shadow: 4px 4px 0 #020709; text-align: center; text-wrap: balance; font-size: 17px; line-height: 1.4; }
+.console-note b { display: block; font: 700 23px/1.2 var(--font-title); }
+.console-perfect { position: absolute; top: 14%; left: 0; right: 0; text-align: center; font: 700 30px/1 var(--font-title); animation: perfect 1.1s ease-out forwards; }
+@keyframes perfect { 0% { opacity: 0; transform: translateY(14px); } 20%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.console-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; font-size: 15px; }
+.console-button {
+  width: 144px; height: 144px; padding: 0; color: #020709; background: var(--coral); border: 4px solid #020709; border-radius: 50%; box-shadow: 0 11px 0 #020709;
+  font: 700 29px/1 var(--font-title); touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .07s, box-shadow .07s;
+}
+.console-button:active { transform: translateY(8px); box-shadow: 0 3px 0 #020709; }
+.console-side p { margin-top: 12px; }
+.console-speaker { width: 96px; height: 40px; margin-top: 12px; background: radial-gradient(circle, #020709 3px, transparent 3.6px) 0 0 / 16px 13.3px; }
+.console :focus-visible { outline-color: #020709; }
+
+.break-window { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: none; overflow: auto; overscroll-behavior: contain; }
+.break-window[open] { display: grid; align-items: center; animation: rise .35s cubic-bezier(.16, 1, .3, 1); }
+.break-window:focus { outline: 0; }
+.break-window::backdrop { background: rgb(5 18 22 / .84); }
+@keyframes rise { from { transform: translateY(60px); opacity: 0; } }
+
+.invite { position: fixed; left: 24px; z-index: 3; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; }
+.invite-man { flex: none; overflow: visible; margin-bottom: -12px; filter: drop-shadow(0 0 1px var(--card)) drop-shadow(0 0 1px var(--card)) drop-shadow(0 0 1px var(--card)); animation: walk-in 1.5s linear backwards; }
+.invite-legs { animation: step .25s steps(2) 6; }
+@keyframes walk-in { from { transform: translateX(-120px); } }
+@keyframes step { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+.invite-card { position: relative; display: flex; align-items: center; gap: 14px; margin-bottom: 8px; padding: 7px 4px 7px 16px; background: var(--card); color: var(--ink); border: 3px solid #020709; box-shadow: 5px 5px 0 #020709; pointer-events: auto; transform-origin: left bottom; animation: pop .25s ease-out 1.5s backwards; }
+.invite-card::before { content: ''; position: absolute; left: -11px; bottom: 18px; width: 16px; height: 16px; background: var(--card); border: solid #020709; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } }
+.invite-card b { font: 700 19px/1.2 var(--font-title); }
+.invite-card .btn { padding: 6px 18px; box-shadow: 3px 3px 0 var(--ink); }
+.invite-no { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; background: none; }
+.invite-no:hover { color: var(--link); }
+
+@media (max-width: 700px) {
+  .play { min-height: 0; padding: 24px 14px 56px; }
+  .console { width: 100%; padding: 12px 14px 26px; border-radius: 22px 22px 46px 22px; box-shadow: inset 0 -8px 0 #e09f1c, 6px 6px 0 #020709; }
+  .break-window { padding: 10px 16px 16px 10px; }
+  .console-head { flex-wrap: wrap; gap: 8px 12px; }
+  .console-score { order: 3; width: 100%; }
+  .console-score div { flex: 1; justify-content: space-between; }
+  .console-face { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .console-screen { aspect-ratio: auto; height: min(46svh, 88vw); border-width: 10px; }
+  .console-side p, .console-speaker { display: none; }
+  .console-side { padding-bottom: 12px; }
+  .console-button { width: 124px; height: 124px; }
+  .console-note { width: 92%; max-width: none; padding: 8px 12px; font-size: 15px; }
+  .console-note b { font-size: 20px; }
+  .invite { left: 10px; gap: 10px; }
+  .invite-man { width: 48px; height: 57px; margin-bottom: -9px; }
+  .invite-card b { font-size: 17px; }
+}
