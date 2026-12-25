@@ -210,7 +210,7 @@ export const stack: { name: string; job: string; label: [string, string]; tools:
       { name: 'Docker', usedIn: [tender, praroha] },
       { name: 'GitHub Actions', usedIn: [flova, cts] },
       { name: 'Vercel', usedIn: [flova, cts] },
-      { name: 'Azure', usedIn: [praroha] },
+      { name: 'Azure', usedIn: [tender, praroha] },
       { name: 'Android', usedIn: [flova] },
     ],
   },

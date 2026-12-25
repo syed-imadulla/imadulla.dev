@@ -518,7 +518,7 @@ export const studyflowStudy: CaseStudy = {
     fix: 'When the tab opens again, it asks the server for new data if the day changed or 15 minutes passed.',
   },
   tested: 'Over 200 tests, including undo steps and two changes made at the same moment.',
-  limit: 'There is no live demo, and the AI coach needs a separate service that isn’t in this repository.',
+  limit: 'There is no live demo, and the AI coach runs as a separate service that you have to start yourself.',
   people: [['Syed Imadulla', 'Everything: API, sync rules, tests and interface']],
   next: pebloTv,
 };
