@@ -23,7 +23,7 @@ export const routes: Route[] = [
   { path: '/', Page: Home, image: '/share/home.png', title: 'Syed Imadulla | Full-stack and AI developer', description: 'Computer Science student, full-stack and AI developer from Karnataka, India. Three live AI products, with the design decisions behind them.' },
   { path: '/projects/', Page: Projects, image: '/share/home.png', title: 'All projects | Syed Imadulla', description: 'Apps, AI plugins and learning projects by Syed Imadulla, each labelled live, in progress or code only.' },
   { path: '/projects/flova/', Page: caseStudy(flovaStudy), image: '/share/flova.png', title: 'FLOVA: how it was built | Syed Imadulla', description: 'Tells people with irregular income what is safe to spend today. The architecture, three design decisions and a real bug.' },
-  { path: '/projects/chaos-to-solution/', Page: caseStudy(ctsStudy), image: '/share/cts.png', title: 'Chaos to Solution: how it was built | Syed Imadulla', description: 'A different challenge for each of about 63 hackathon teams. The architecture, three design decisions and a real bug.' },
+  { path: '/projects/chaos-to-solution/', Page: caseStudy(ctsStudy), image: '/share/cts.png', title: 'Chaos to Solution: how it was built | Syed Imadulla', description: 'A different challenge for each of 31 hackathon teams. The architecture, three design decisions and a real bug.' },
   { path: '/projects/tender-saathi/', Page: caseStudy(tenderStudy), image: '/share/tender-saathi.png', title: 'Tender Saathi: how it was built | Syed Imadulla', description: 'Finds the Indian Standard a tender needs. The architecture, three design decisions and a real bug.' },
   projectRoute(prarohaStudy, 'praroha'),
   projectRoute(humanTouchStudy, 'human-touch'),

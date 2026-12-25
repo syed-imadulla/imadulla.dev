@@ -64,7 +64,7 @@ export const cts: FeaturedProject = {
   code: 'https://github.com/safiya-18/Chaos_To_Solution',
   image: '/projects/cts.webp',
   imageAlt: 'Chaos to Solution asking a team to select one of eight themes',
-  proof: 'Used by about 63 teams at an event',
+  proof: 'Used by 31 teams at an event',
 };
 
 export const tender: FeaturedProject = {
@@ -150,7 +150,7 @@ const GSSOC_PRS = 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is
 /** Newest first. Each result can be checked at its link. */
 export const experience: { event: string; role: string; when: string; text: string; result: string; href: string }[] = [
   { event: 'The Big Hack 2.0', role: 'Team lead', when: 'Nov 2026 to now', text: 'Led four people for 24 hours and built FLOVA. I kept going after the event.', result: '16 releases in a month', href: flova.page },
-  { event: 'IEEE Computer Society', role: 'Idea and backend', when: 'Oct to Nov 2026', text: 'Built the challenge app for our student branch’s live event.', result: 'Used by ~63 teams', href: cts.page },
+  { event: 'IEEE Computer Society', role: 'Idea and backend', when: 'Oct to Nov 2026', text: 'Built the challenge app for our student branch’s live event.', result: 'Used by 31 teams', href: cts.page },
   { event: 'Smart India Hackathon', role: 'Search and testing', when: 'Sep to Oct 2026', text: 'Built Tender Saathi for problem SIH26108.', result: '23,510 standards searchable', href: tender.page },
   { event: 'GirlScript Summer of Code', role: 'Contributor', when: 'Jul to Oct 2025', text: 'UI fixes in two projects. Super Contributor in Hacktoberfest too.', result: '10 pull requests merged', href: GSSOC_PRS },
 ];
