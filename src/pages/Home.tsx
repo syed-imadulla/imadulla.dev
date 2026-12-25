@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { BootReplay } from '../components/BootReplay';
+import { useEffect, useState } from 'react';
+import { Boot } from '../components/Boot';
 import { CopyCommand } from '../components/CopyCommand';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
 import { Terminal } from '../components/Terminal';
@@ -28,11 +28,17 @@ function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boole
 }
 
 export function Home() {
-  const [booting, setBooting] = useState(false);
+  const [boot, setBoot] = useState<'first' | 'replay' | null>(null);
+
+  // index.html decides whether this visit starts with the boot screen.
+  useEffect(() => {
+    const start = window.setTimeout(() => { if (document.documentElement.classList.contains('booting')) setBoot('first'); });
+    return () => window.clearTimeout(start);
+  }, []);
 
   return (
     <>
-      {booting && <BootReplay onClose={() => setBooting(false)} />}
+      {boot && <Boot first={boot === 'first'} onClose={() => setBoot(null)} />}
 
       <section className="hero">
         <i className="corner tl" /><i className="corner tr" /><i className="corner bl" /><i className="corner br" />
@@ -52,30 +58,10 @@ export function Home() {
         <a className="scroll-cue" href="#numbers">Scroll down<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M9 1v18M2 12l7 7 7-7" /></svg></a>
       </section>
 
-      <section id="numbers" className="wrap highlights reveal" aria-label="Highlights">
-        <ul>
+      <section id="numbers" className="band band-end highlights" aria-label="Highlights">
+        <ul className="wrap">
           {highlights.map((item) => <li key={item.number}><a href={item.href}><strong>{item.number}</strong><span>{item.text}</span></a></li>)}
         </ul>
-      </section>
-
-      <section id="about" className="wrap about">
-        <div className="about-text reveal">
-          <h2>About me</h2>
-          <p className="about-lead">I’m a Computer Science student at SJCIT, class of 2028, from Karnataka. I like knowing how things work under the hood.</p>
-          <p>Most of my projects start at a hackathon or with a real person’s problem. I usually take the idea, the backend and the AI part, and I keep building after the event ends.</p>
-          <ul>
-            <li><strong>Problem first.</strong> I work out who gets hurt when the software is wrong. Then I choose the tools.</li>
-            <li><strong>Code checks the AI.</strong> A model can suggest. Plain code decides about money, safety and facts.</li>
-            <li><strong>Ship, then fix.</strong> Most project pages here show something that broke and how I fixed it.</li>
-          </ul>
-        </div>
-        <div className="reveal reveal-late"><Terminal onReplayBoot={() => setBooting(true)} /></div>
-        <div id="stack" className="stack reveal">
-          <h3>What I build with</h3>
-          <dl>
-            {stack.map(([part, tools, used]) => <div key={part}><dt>{part}</dt><dd>{tools}</dd><dd className="stack-used">{used}</dd></div>)}
-          </dl>
-        </div>
       </section>
 
       <section id="projects" className="wrap work">
@@ -91,6 +77,28 @@ export function Home() {
         <a className="btn btn-main work-all" href="/projects/">See all {allProjects.length} projects</a>
       </section>
 
+      <section id="about" className="band band-end">
+        <div className="wrap about">
+        <div className="about-text reveal">
+          <h2>About me</h2>
+          <p className="about-lead">I’m a Computer Science student at SJCIT, class of 2028, from Karnataka. I like knowing how things work under the hood.</p>
+          <p>Most of my projects start at a hackathon or with a real person’s problem. I usually take the idea, the backend and the AI part, and I keep building after the event ends.</p>
+          <ul>
+            <li><strong>Problem first.</strong> I work out who gets hurt when the software is wrong. Then I choose the tools.</li>
+            <li><strong>Code checks the AI.</strong> A model can suggest. Plain code decides about money, safety and facts.</li>
+            <li><strong>Ship, then fix.</strong> Most project pages here show something that broke and how I fixed it.</li>
+          </ul>
+        </div>
+        <div className="reveal reveal-late"><Terminal onReplayBoot={() => setBoot('replay')} /></div>
+        <div id="stack" className="stack reveal">
+          <h3>What I build with</h3>
+          <dl>
+            {stack.map(([part, tools, used]) => <div key={part}><dt>{part}</dt><dd>{tools}</dd><dd className="stack-used">{used}</dd></div>)}
+          </dl>
+        </div>
+        </div>
+      </section>
+
       <section id="experience" className="wrap experience reveal">
         <h2>Experience</h2>
         <ol>
@@ -103,7 +111,7 @@ export function Home() {
         </ol>
       </section>
 
-      <section id="plugins" className="plugins">
+      <section id="plugins" className="band plugins">
         <div className="wrap">
           <h2>Plugins you can use today</h2>
           <div className="plugin-grid">

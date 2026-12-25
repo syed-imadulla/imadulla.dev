@@ -14,6 +14,22 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // The boot screen plays once per tab, and again after a hard refresh (Ctrl + Shift + R).
+      // A hard refresh skips the service worker, which is how it can be told apart from a normal one.
+      (function () {
+        if (location.pathname !== '/' || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          var visit = performance.getEntriesByType('navigation')[0];
+          var hard = visit && visit.type === 'reload' && sessionStorage.offlineReady && !navigator.serviceWorker.controller;
+          if (sessionStorage.introComplete === 'true' && !hard) return;
+        } catch (error) { return; }
+        var page = document.documentElement;
+        page.classList.add('booting');
+        // Never leave a visitor behind the cover if the site's code can't load.
+        setTimeout(function () { if (!document.querySelector('.boot')) page.classList.remove('booting'); }, 5000);
+      })();
+    </script>
     <meta name="theme-color" content="#0B1F24" />
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
     

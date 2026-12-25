@@ -13,8 +13,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="wrap site-header-row">
           <a className="logo" href="/" aria-label="Syed Imadulla, home"><span className="logo-tilde">~</span>SYED<span>_</span>IMADULLA</a>
           <nav aria-label="Main">
-            <a href="/#about">About</a>
             <a href="/#projects">Projects</a>
+            <a href="/#about">About</a>
             <a className="nav-wide" href="/#experience">Experience</a>
             <a className="nav-wide" href="/#plugins">Plugins</a>
             <a href="#contact">Contact</a>
@@ -24,7 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
       <main id="main">{children}</main>
       <BackToTop />
-      <footer id="contact" className="site-footer">
+      <footer id="contact" className="band site-footer">
         <div className="wrap site-footer-row">
           <h2>Want to build something together?</h2>
           <div className="footer-links">

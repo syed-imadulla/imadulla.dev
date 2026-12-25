@@ -12,7 +12,7 @@ This repository contains my personal portfolio website, designed to act as an en
 
 ## Design
 
-An engineer's notebook: grid paper, a working terminal, solid card shadows and torn edges. The palette is deep petrol, pale mint paper and coral. Every project page uses the same short template: problem, how it works, three decisions with their costs, what broke, how it was tested, and who built it.
+An engineer's notebook: grid paper, a working terminal, solid card shadows, and dark and light bands with torn edges. The palette is deep petrol, pale mint paper and coral. Every project page uses the same short template: problem, how it works, three decisions with their costs, what broke, how it was tested, and who built it.
 
 ## Pages
 
