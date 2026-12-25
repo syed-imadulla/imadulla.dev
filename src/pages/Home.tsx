@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Boot } from '../components/Boot';
+import { BreakInvite } from '../components/BreakInvite';
 import { Cartridge } from '../components/Cartridge';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
 import { StackMachine } from '../components/StackMachine';
@@ -124,6 +125,7 @@ export function Home() {
             {plugins.map((plugin) => <div key={plugin.name} className="reveal"><Cartridge plugin={plugin} /></div>)}
           </div>
         </div>
+        <BreakInvite />
       </section>
     </>
   );
