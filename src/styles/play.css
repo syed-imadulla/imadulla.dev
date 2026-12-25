@@ -35,18 +35,29 @@
 .break-window::backdrop { background: rgb(5 18 22 / .84); }
 @keyframes rise { from { transform: translateY(60px); opacity: 0; } }
 
-.invite { position: fixed; left: 24px; z-index: 3; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; }
-.invite-man { flex: none; overflow: visible; margin-bottom: -12px; filter: drop-shadow(0 0 1px var(--card)) drop-shadow(0 0 1px var(--card)) drop-shadow(0 0 1px var(--card)); animation: walk-in 1.5s linear backwards; }
-.invite-legs { animation: step .25s steps(2) 6; }
-@keyframes walk-in { from { transform: translateX(-120px); } }
-@keyframes step { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
-.invite-card { position: relative; display: flex; align-items: center; gap: 14px; margin-bottom: 8px; padding: 7px 4px 7px 16px; background: var(--card); color: var(--ink); border: 3px solid #020709; box-shadow: 5px 5px 0 #020709; pointer-events: auto; transform-origin: left bottom; animation: pop .25s ease-out 1.5s backwards; }
-.invite-card::before { content: ''; position: absolute; left: -11px; bottom: 18px; width: 16px; height: 16px; background: var(--card); border: solid #020709; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.invite { display: flex; align-items: flex-end; gap: 12px; align-self: flex-end; margin: -20px 0 -40px; visibility: hidden; clip-path: inset(-20px -20px 0); }
+.invite.here { visibility: visible; }
+.invite-man { flex: none; overflow: visible; }
+.here .invite-man { animation: climb .5s cubic-bezier(.2, 1.3, .4, 1) .3s backwards; }
+@keyframes climb { from { transform: translateY(110%); } }
+.invite-card { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 26px; padding: 7px 9px 9px 14px; background: var(--card); color: var(--ink); border: 3px solid #020709; box-shadow: 4px 4px 0 #020709; transform-origin: left bottom; }
+.here .invite-card { animation: pop .25s ease-out .75s backwards; }
+.invite-card::before { content: ''; position: absolute; left: -10px; bottom: 14px; width: 14px; height: 14px; background: var(--card); border: solid #020709; border-width: 0 0 3px 3px; transform: rotate(45deg); }
 @keyframes pop { from { opacity: 0; transform: scale(.85); } }
-.invite-card b { font: 700 19px/1.2 var(--font-title); }
-.invite-card .btn { padding: 6px 18px; box-shadow: 3px 3px 0 var(--ink); }
-.invite-no { display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; background: none; }
-.invite-no:hover { color: var(--link); }
+.invite-card b { font: 700 18px/1.2 var(--font-title); white-space: nowrap; }
+.invite-card .btn { padding: 6px 16px; background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+
+@media (min-width: 1241px) {
+  .site-footer-row:has(.invite) { flex-wrap: nowrap; gap: 20px; }
+  .site-footer-row:has(.invite) :is(h2, .footer-links) { flex-shrink: 0; }
+  .site-footer-row:has(.invite) .footer-links { gap: 20px; }
+  .invite { margin-top: -30px; }
+  .invite-man { width: 58px; height: 64px; }
+}
+/* No room between the question and the links: he gets a row of his own */
+@media (max-width: 1240px) {
+  .invite { order: 3; width: 100%; margin-top: 0; }
+}
 
 @media (max-width: 700px) {
   .play { min-height: 0; padding: 24px 14px 56px; }
@@ -62,10 +73,9 @@
   .console-button { width: 124px; height: 124px; }
   .console-note { width: 92%; max-width: none; padding: 8px 12px; font-size: 15px; }
   .console-note b { font-size: 20px; }
-  .invite { left: 8px; gap: 8px; }
-  .invite-man { width: 48px; height: 57px; margin-bottom: -9px; }
-  .invite-card { gap: 9px; padding-left: 12px; padding-right: 0; }
-  .invite-card b { font-size: 16px; }
-  .invite-card .btn { padding-inline: 14px; }
-  .invite-no { width: 36px; }
+}
+@media (max-width: 350px) {
+  .invite-man { width: 48px; height: 53px; }
+  .invite-card { gap: 8px; }
+  .invite-card .btn { padding-inline: 11px; }
 }

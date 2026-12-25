@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { SITE } from '../data/site';
 import { BackToTop } from './BackToTop';
+import { BreakInvite } from './BreakInvite';
 import { BreakTime } from './BreakTime';
 import { useReveal } from './useReveal';
 
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children, offerBreak }: { children: ReactNode; offerBreak: boolean }) {
   useReveal();
 
   return (
@@ -30,6 +31,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer id="contact" className="band site-footer">
         <div className="wrap site-footer-row">
           <h2>Want to build something together?</h2>
+          {offerBreak && <BreakInvite />}
           <div className="footer-links">
             <a href={`mailto:${SITE.email}`}>Email me</a>
             <a href={SITE.linkedin}>LinkedIn</a>
