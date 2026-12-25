@@ -2,16 +2,17 @@ import { useEffect, useState } from 'react';
 import { Boot } from '../components/Boot';
 import { CopyCommand } from '../components/CopyCommand';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
+import { StackBench } from '../components/StackBench';
 import { Terminal } from '../components/Terminal';
-import { allProjects, cts, experience, flova, highlights, plugins, stack, tender, type FeaturedProject } from '../data/projects';
+import { allProjects, cts, experience, flova, highlights, plugins, tender, type FeaturedProject } from '../data/projects';
 import { SITE } from '../data/site';
 
-function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boolean }) {
+function ProjectCard({ project }: { project: FeaturedProject }) {
   return (
-    <article className={`card project-card${wide ? ' project-card-wide' : ''}`}>
-      <img src={project.image} alt={project.imageAlt} width={1280} height={800} loading={wide ? 'eager' : 'lazy'} />
+    <article className="card project-card reveal">
+      <a className="project-card-image" href={project.page} tabIndex={-1} aria-hidden="true"><img src={project.image} alt="" width={1280} height={800} /></a>
       <div className="project-card-body">
-        <h3>{project.name}</h3>
+        <h3><a href={project.page}>{project.name}</a></h3>
         <p className="question">{project.question}</p>
         <p>{project.summary}</p>
         <dl className="rows">
@@ -55,29 +56,23 @@ export function Home() {
           </div>
           <div className="hero-drawing"><DeveloperAnimation /></div>
         </div>
-        <a className="scroll-cue" href="#numbers">Scroll down<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M9 1v18M2 12l7 7 7-7" /></svg></a>
+        <a className="scroll-cue" href="#projects">Scroll down<svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M9 1v18M2 12l7 7 7-7" /></svg></a>
       </section>
 
-      <section id="numbers" className="band band-end highlights" aria-label="Highlights">
-        <ul className="wrap">
-          {highlights.map((item) => <li key={item.number}><a href={item.href}><strong>{item.number}</strong><span>{item.text}</span></a></li>)}
-        </ul>
-      </section>
-
-      <section id="projects" className="wrap work">
-        <div className="work-head reveal">
-          <h2>Projects</h2>
-          <p>Three featured ones, all live.</p>
+      <section id="projects" className="band band-end screen">
+        <div className="wrap">
+          <div className="work-head reveal">
+            <h2>Projects</h2>
+            <p>Three featured ones, all live.</p>
+            <a className="btn btn-main" href="/projects/">See all {allProjects.length} projects</a>
+          </div>
+          <div className="work-cards">
+            {[flova, cts, tender].map((project) => <ProjectCard key={project.name} project={project} />)}
+          </div>
         </div>
-        <div className="reveal"><ProjectCard project={flova} wide /></div>
-        <div className="work-pair">
-          <div className="reveal"><ProjectCard project={cts} /></div>
-          <div className="reveal reveal-late"><ProjectCard project={tender} /></div>
-        </div>
-        <a className="btn btn-main work-all" href="/projects/">See all {allProjects.length} projects</a>
       </section>
 
-      <section id="about" className="band band-end">
+      <section id="about" className="screen">
         <div className="wrap about">
         <div className="about-text reveal">
           <h2>About me</h2>
@@ -90,18 +85,20 @@ export function Home() {
           </ul>
         </div>
         <div className="reveal reveal-late"><Terminal onReplayBoot={() => setBooting(true)} /></div>
-        <div id="stack" className="stack reveal">
-          <h3>What I build with</h3>
-          <dl>
-            {stack.map(([part, tools, used]) => <div key={part}><dt>{part}</dt><dd>{tools}</dd><dd className="stack-used">{used}</dd></div>)}
-          </dl>
-        </div>
         </div>
       </section>
 
-      <section id="experience" className="wrap experience reveal">
-        <h2>Experience</h2>
-        <ol>
+      <section id="stack" className="band band-end screen"><StackBench /></section>
+
+      <section id="experience" className="screen">
+        <div className="wrap experience">
+        <div className="experience-side reveal">
+          <h2>Experience</h2>
+          <ul className="numbers">
+            {highlights.map((item) => <li key={item.number}><a href={item.href}><strong>{item.number}</strong><span>{item.text}</span></a></li>)}
+          </ul>
+        </div>
+        <ol className="reveal reveal-late">
           {experience.map((item) => (
             <li key={item.title}>
               <span className="when">{item.when}</span>
@@ -109,9 +106,10 @@ export function Home() {
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
-      <section id="plugins" className="band plugins">
+      <section id="plugins" className="band screen plugins">
         <div className="wrap">
           <h2>Plugins you can use today</h2>
           <div className="plugin-grid">

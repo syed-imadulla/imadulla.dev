@@ -15,6 +15,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Main">
             <a href="/#projects">Projects</a>
             <a href="/#about">About</a>
+            <a className="nav-wide" href="/#stack">Stack</a>
             <a className="nav-wide" href="/#experience">Experience</a>
             <a className="nav-wide" href="/#plugins">Plugins</a>
             <a href="#contact">Contact</a>

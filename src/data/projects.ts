@@ -52,8 +52,8 @@ export const flova: FeaturedProject = {
   image: '/projects/flova.webp',
   imageAlt: 'FLOVA listening to someone say what they earned and spent',
   facts: [
-    ['My part', 'Team lead. Backend, AI agents and 16 releases'],
-    ['Hard part', 'Stopping the AI from inventing amounts'],
+    ['My part', 'Team lead, backend and AI agents'],
+    ['Proof', '16 releases in its first month'],
   ],
 };
 
@@ -68,7 +68,7 @@ export const cts: FeaturedProject = {
   imageAlt: 'Chaos to Solution asking a team to select one of eight themes',
   facts: [
     ['My part', 'The idea, the AI layer and the backend, with Safiya'],
-    ['Hard part', 'About 63 teams, no two with the same challenge'],
+    ['Proof', 'About 63 teams used it at a live event'],
   ],
 };
 
@@ -83,7 +83,7 @@ export const tender: FeaturedProject = {
   imageAlt: 'Tender Saathi asking what tender to check',
   facts: [
     ['My part', 'The search, the safety rules and the evaluation'],
-    ['Hard part', 'Refusing wrong matches, not only finding right ones'],
+    ['Proof', 'Searches 23,510 standards'],
   ],
 };
 
@@ -165,10 +165,10 @@ export const cheatsheets: ProjectInfo = {
 
 /** Each number can be checked at its link. */
 export const highlights: { number: string; text: string; href: string }[] = [
-  { number: '~63', text: 'teams used my hackathon app at one live event', href: '/projects/chaos-to-solution/' },
-  { number: '16', text: 'releases of FLOVA in its first month', href: 'https://github.com/syed-imadulla/FLOVA/releases' },
-  { number: '10', text: 'pull requests merged into open source projects in GSSoC 2025', href: '/#experience' },
-  { number: '9.40', text: 'CGPA in Computer Science, SJCIT', href: '/#experience' },
+  { number: '~63', text: 'teams used my app at a live event', href: '/projects/chaos-to-solution/' },
+  { number: '16', text: 'FLOVA releases in one month', href: 'https://github.com/syed-imadulla/FLOVA/releases' },
+  { number: '10', text: 'open source pull requests merged', href: '/#experience' },
+  { number: '9.40', text: 'CGPA out of 10', href: '/#experience' },
 ];
 
 const GSSOC_PRS = 'https://github.com/search?q=is%3Apr+author%3Asyed-imadulla+is%3Amerged+label%3Agssoc25&type=pullrequests';
@@ -181,13 +181,61 @@ export const experience: { when: string; title: string; text: string; href?: str
   { when: '2024 to 2028', title: 'B.E. in Computer Science, SJCIT', text: 'CGPA 9.40 out of 10.' },
 ];
 
-/** Only tools that a project on this site really uses, and where. */
-export const stack: [part: string, tools: string, used: string][] = [
-  ['Interface', 'React, TypeScript, Tailwind CSS', 'FLOVA, Praroha, SAVEit'],
-  ['Backend', 'Node.js, Express, Python, FastAPI, Flask', 'Chaos to Solution, Praroha, Tender Saathi'],
-  ['Data', 'PostgreSQL, Supabase, MongoDB, SQLite', 'FLOVA, SAVEit, Tender Saathi'],
-  ['AI', 'Groq, Gemini, Whisper, embeddings, agents', 'FLOVA, SAVEit, Tender Saathi'],
-  ['Shipping', 'Docker, GitHub Actions, Vercel, Azure', 'GitSync, Peblo TV, Praroha'],
+/** Only tools that a project on this site really uses. Checked against each repository. */
+export const stack: { name: string; job: string; tools: { name: string; usedIn: ProjectInfo[] }[] }[] = [
+  {
+    name: 'Interface',
+    job: 'What people see and touch',
+    tools: [
+      { name: 'React', usedIn: [flova, cts, tender, praroha, saveit, gitsync, pebloTv] },
+      { name: 'TypeScript', usedIn: [flova, tender, praroha, saveit, gitsync] },
+      { name: 'Tailwind CSS', usedIn: [flova, cts, praroha, saveit, gitsync, studyflow] },
+    ],
+  },
+  {
+    name: 'Backend',
+    job: 'Rules, APIs and checks',
+    tools: [
+      { name: 'Node.js', usedIn: [cts, saveit, gitsync, studyflow] },
+      { name: 'Express', usedIn: [cts, saveit, gitsync, studyflow] },
+      { name: 'Edge Functions', usedIn: [flova] },
+      { name: 'Python', usedIn: [tender, praroha, pebloTv, humanTouch, hackKit] },
+      { name: 'FastAPI', usedIn: [praroha, pebloTv] },
+      { name: 'Flask', usedIn: [tender] },
+    ],
+  },
+  {
+    name: 'Data',
+    job: 'Where the truth is kept',
+    tools: [
+      { name: 'PostgreSQL', usedIn: [flova, praroha, pebloTv] },
+      { name: 'Supabase', usedIn: [flova, praroha] },
+      { name: 'MongoDB', usedIn: [cts, saveit, studyflow] },
+      { name: 'SQLite', usedIn: [tender] },
+    ],
+  },
+  {
+    name: 'AI',
+    job: 'Suggests, never decides alone',
+    tools: [
+      { name: 'Groq', usedIn: [flova, cts, saveit] },
+      { name: 'Gemini', usedIn: [cts, praroha, saveit] },
+      { name: 'Whisper', usedIn: [flova, saveit] },
+      { name: 'Embeddings', usedIn: [tender] },
+      { name: 'AI agents', usedIn: [flova, hackKit] },
+    ],
+  },
+  {
+    name: 'Shipping',
+    job: 'From my laptop to real users',
+    tools: [
+      { name: 'Docker', usedIn: [tender, praroha, gitsync, pebloTv] },
+      { name: 'GitHub Actions', usedIn: [flova, cts, pebloTv, humanTouch, hackKit] },
+      { name: 'Vercel', usedIn: [flova, cts, tender, praroha, humanTouch] },
+      { name: 'Azure', usedIn: [praroha] },
+      { name: 'Android', usedIn: [flova] },
+    ],
+  },
 ];
 
 export const plugins: Plugin[] = [
