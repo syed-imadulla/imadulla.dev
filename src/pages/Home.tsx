@@ -17,7 +17,7 @@ function ProjectCard({ project }: { project: FeaturedProject }) {
       <p className="proof">{project.proof}</p>
       <p className="card-links">
         <a href={project.page}>See the engineering<span className="sr-only"> behind {project.name}</span></a>
-        <a href={project.live}>Live<span className="sr-only"> {project.name}</span></a>
+        <a href={project.live}>Live app<span className="sr-only"> for {project.name}</span></a>
         <a href={project.code}>Code<span className="sr-only"> for {project.name}</span></a>
       </p>
     </article>
@@ -87,7 +87,7 @@ export function Home() {
         <div className="wrap">
           <div className="stack-head reveal">
             <h2>What I build with</h2>
-            <p>Load a disk to see what’s on it.</p>
+            <p>Click or tap a disk to see what’s on it.</p>
           </div>
           <div className="reveal reveal-late"><StackMachine /></div>
         </div>

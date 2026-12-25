@@ -146,7 +146,7 @@ export const tenderStudy: CaseStudy = {
   liveLabel: 'Try it',
   intro: 'Finds the Indian Standard a government tender needs, and shows how strong the evidence is.',
   facts: [
-    ['My role', 'Search, safety rules and evaluation'],
+    ['My role', 'Built the whole app'],
     ['Built for', 'Smart India Hackathon, SIH26108'],
     ['Proof', 'Searches 23,510 standards'],
     ['Stack', 'Python, Flask, SQLite, embeddings, React'],

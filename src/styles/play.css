@@ -44,7 +44,7 @@
 .here .invite-legs { animation: step .22s steps(2) 6; }
 @keyframes walk-in { from { transform: translateX(-60vw); } }
 @keyframes step { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
-.invite-card { position: relative; display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 5px 10px 7px 16px; background: var(--card); color: var(--ink); border: 3px solid #020709; box-shadow: 5px 5px 0 #020709; transform-origin: left bottom; }
+.invite-card { position: relative; display: flex; align-items: center; gap: 14px; margin-bottom: 26px; padding: 5px 10px 7px 16px; background: var(--card); color: var(--ink); border: 3px solid #020709; box-shadow: 5px 5px 0 #020709; transform-origin: left bottom; }
 .here .invite-card { animation: pop .25s ease-out 1.3s backwards; }
 .invite-card::before { content: ''; position: absolute; left: -11px; bottom: 12px; width: 16px; height: 16px; background: var(--card); border: solid #020709; border-width: 0 0 3px 3px; transform: rotate(45deg); }
 @keyframes pop { from { opacity: 0; transform: scale(.85); } }
@@ -56,14 +56,14 @@
   .plugins.screen { min-height: calc(100svh - 72px - 105px); padding-block: 14px 80px; }
   .plugins .carts { margin-top: 18px; }
   .invite-man { width: 58px; height: 69px; }
-  .invite-card { margin-bottom: 14px; }
+  .invite-card { margin-bottom: 24px; }
   .site-footer-row { padding-block: 34px 30px; }
 }
 @media (min-width: 861px) and (max-height: 700px) {
   .plugins.screen { min-height: calc(100svh - 72px - 77px); padding-block: 8px 74px; }
   .plugins .carts { margin-top: 12px; }
   .invite-man { width: 52px; height: 62px; }
-  .invite-card { margin-bottom: 11px; }
+  .invite-card { margin-bottom: 22px; }
   .site-footer-row { padding-block: 20px 16px; }
 }
 @media (max-width: 860px) {
@@ -113,7 +113,7 @@ main:has(.lost) { display: grid; }
   .console-note b { font-size: 20px; }
   .invite { left: 10px; gap: 9px; }
   .invite-man { width: 48px; height: 57px; }
-  .invite-card { gap: 9px; margin-bottom: 14px; padding: 4px 6px 6px 11px; }
+  .invite-card { gap: 9px; margin-bottom: 24px; padding: 4px 6px 6px 11px; }
   .invite-card b { font-size: 16px; }
   .invite-card .btn { padding-inline: 14px; }
 }
