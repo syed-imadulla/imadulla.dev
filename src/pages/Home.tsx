@@ -28,17 +28,17 @@ function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boole
 }
 
 export function Home() {
-  const [boot, setBoot] = useState<'first' | 'replay' | null>(null);
+  const [booting, setBooting] = useState(false);
 
   // index.html decides whether this visit starts with the boot screen.
   useEffect(() => {
-    const start = window.setTimeout(() => { if (document.documentElement.classList.contains('booting')) setBoot('first'); });
+    const start = window.setTimeout(() => { if (document.documentElement.classList.contains('booting')) setBooting(true); });
     return () => window.clearTimeout(start);
   }, []);
 
   return (
     <>
-      {boot && <Boot first={boot === 'first'} onClose={() => setBoot(null)} />}
+      {booting && <Boot onClose={() => setBooting(false)} />}
 
       <section className="hero">
         <i className="corner tl" /><i className="corner tr" /><i className="corner bl" /><i className="corner br" />
@@ -89,7 +89,7 @@ export function Home() {
             <li><strong>Ship, then fix.</strong> Most project pages here show something that broke and how I fixed it.</li>
           </ul>
         </div>
-        <div className="reveal reveal-late"><Terminal onReplayBoot={() => setBoot('replay')} /></div>
+        <div className="reveal reveal-late"><Terminal onReplayBoot={() => setBooting(true)} /></div>
         <div id="stack" className="stack reveal">
           <h3>What I build with</h3>
           <dl>
