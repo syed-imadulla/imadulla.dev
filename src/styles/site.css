@@ -93,7 +93,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .site-footer.band :focus-visible { outline-color: var(--ink); }
 
 /* Hero: fills the first screen, with the whole drawing visible */
-.hero { position: relative; min-height: calc(100svh - 72px); display: grid; grid-template-rows: 1fr auto; align-items: center; padding: 40px 56px 16px; overflow-anchor: none; }
+.hero { position: relative; min-height: calc(100svh - 72px); display: grid; grid-template-rows: 1fr auto; align-items: center; padding: 40px 56px 16px; overflow-anchor: none; overflow-x: clip; }
 /* Each corner is a frame the size of the section with one corner drawn, so it can open with a
    transform alone. Moving real positions made the browser scroll the page on refresh. */
 .corner { position: absolute; inset: 24px; pointer-events: none; }
