@@ -6,7 +6,6 @@ const FILTERS: { label: string; kind: Kind | null }[] = [
   { label: 'All', kind: null },
   { label: 'Apps', kind: 'App' },
   { label: 'Plugins', kind: 'Plugin' },
-  { label: 'Experiments', kind: 'Experiment' },
   { label: 'Learning', kind: 'Learning' },
 ];
 

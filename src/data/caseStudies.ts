@@ -1,4 +1,4 @@
-import { cheatsheets, cts, flova, gitsync, hackKit, humanTouch, minis, pebloTv, praroha, saveit, studyflow, tender, type ProjectInfo } from './projects';
+import { cheatsheets, cts, flova, gitsync, hackKit, humanTouch, pebloTv, praroha, saveit, studyflow, tender, type ProjectInfo } from './projects';
 
 export interface Decision { title: string; why: string; instead: string; cost: string }
 
@@ -573,56 +573,6 @@ export const pebloTvStudy: CaseStudy = {
   tested: '28 backend and 8 viewer tests. One of them publishes twice and expects identical files.',
   limit: 'It isn’t hosted online, and search reads the whole file, so it suits about 1,000 shows.',
   people: [['Syed Imadulla', 'Everything: API, editor, viewer and Docker setup']],
-  next: minis,
-};
-
-export const minisStudy: CaseStudy = {
-  project: minis,
-  liveLabel: 'Open Minis',
-  intro: 'A counter, a calculator and a to-do board, made with plain JavaScript to learn how pages work.',
-  facts: [
-    ['My role', 'Solo'],
-    ['Type', 'Learning project'],
-    ['Built', 'April to August 2026'],
-    ['Stack', 'HTML, CSS, JavaScript, jQuery UI'],
-  ],
-  problem: 'A framework hides how clicks, dragging and timers really work. These small apps handle them directly, so nothing is hidden.',
-  flow: [
-    { name: 'Add a task', detail: 'name, priority, deadline' },
-    { name: 'Timer', detail: 'one for each deadline' },
-    { name: 'Drag', detail: 'between columns' },
-    { name: 'Rules', detail: 'done or overdue', key: true },
-    { name: 'Clean up', detail: 'stop its timer' },
-    { name: 'Counts', detail: 'update the numbers' },
-  ],
-  whenItFails: 'If the confetti library doesn’t load, the task still completes.',
-  decisions: [
-    {
-      title: 'Every timer is tracked',
-      why: 'Each task’s timer is stored by its ID and stopped when the task is finished, deleted or overdue.',
-      instead: 'Starting timers and forgetting them',
-      cost: 'Each way a task can end needs its own clean-up.',
-    },
-    {
-      title: 'Finished means finished',
-      why: 'A completed task can’t be dragged again, so it can’t be counted twice.',
-      instead: 'Letting any card move anywhere',
-      cost: 'You can’t undo a task dropped by mistake.',
-    },
-    {
-      title: 'Built for touch as well',
-      why: 'Dragging works on phones too, through a small add-on for jQuery UI.',
-      instead: 'Mouse only',
-      cost: 'Three extra libraries for one page.',
-    },
-  ],
-  wouldChange: [
-    ['Save the tasks', 'They live only on the page, so a refresh clears the board.'],
-    ['Replace eval', 'The calculator runs its text as code. A small parser would be safer.'],
-  ],
-  tested: 'By hand. There are no automated tests yet.',
-  limit: 'The Notes app on the home page isn’t built yet.',
-  people: [['Syed Imadulla', 'Design and code']],
   next: cheatsheets,
 };
 

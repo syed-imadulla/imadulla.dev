@@ -1,4 +1,4 @@
-export type Kind = 'App' | 'Plugin' | 'Experiment' | 'Learning';
+export type Kind = 'App' | 'Plugin' | 'Learning';
 export type Status = 'Live' | 'In progress' | 'Code only';
 
 export interface ProjectInfo {
@@ -153,16 +153,6 @@ export const pebloTv: ProjectInfo = {
   imageAlt: 'A show page in Peblo TV with placeholder artwork',
 };
 
-export const minis: ProjectInfo = {
-  name: 'Minis',
-  question: 'How much can I build without a framework?',
-  page: '/projects/minis/',
-  live: 'https://minisx.netlify.app/',
-  code: `${GH}/Minis`,
-  image: '/projects/minis.webp',
-  imageAlt: 'The Minis home page with a counter, a calculator and a to-do board',
-};
-
 export const cheatsheets: ProjectInfo = {
   name: 'CheatsheetsHub',
   question: 'How do I write a pointer in C again?',
@@ -223,6 +213,5 @@ export const allProjects: Project[] = [
   { name: 'SAVEit', summary: 'Turns saved reels into searchable notes', kind: 'App', status: 'In progress', info: saveit, tech: 'typescript ai' },
   { name: 'StudyFlow AI', summary: 'Study planner for students', kind: 'App', status: 'Code only', info: studyflow, tech: 'javascript node express mongodb ai' },
   { name: 'Peblo TV', summary: 'Streaming site with its own content manager', kind: 'App', status: 'Code only', info: pebloTv, tech: 'react fastapi postgresql python cms' },
-  { name: 'Minis', summary: 'Small, playful web experiments', kind: 'Experiment', status: 'Live', info: minis, tech: 'html css javascript' },
   { name: 'CheatsheetsHub', summary: 'Programming cheat sheets in one place', kind: 'Learning', status: 'Live', info: cheatsheets, tech: 'html css javascript' },
 ];
