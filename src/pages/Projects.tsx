@@ -21,7 +21,7 @@ export function Projects() {
   return (
     <div className="wrap all-projects">
       <h1>Everything I’ve built</h1>
-      <p className="lead">Some are finished and some aren’t, and the label tells you which. Open any of them to see how I built it.</p>
+      <p className="lead">Some are finished, some aren’t. The label tells you which is which. Open one to see how it was built.</p>
       <div className="find-row">
         <label className="find" htmlFor="find"><span>$ find</span>
           <input id="find" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="react, voice, plugin" autoComplete="off" autoCapitalize="none" />

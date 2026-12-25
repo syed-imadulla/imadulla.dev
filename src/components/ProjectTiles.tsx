@@ -5,13 +5,12 @@ export function ProjectTiles({ projects, level }: { projects: Project[]; level: 
   const Heading = level;
   return (
     <ul className="tiles">
-      {projects.map(({ name, summary, kind, status, info, result }) => (
+      {projects.map(({ name, summary, kind, status, info }) => (
         <li key={name}>
           <a href={info.page}>
             <img src={info.image} alt="" width={1280} height={800} loading="lazy" />
             <Heading>{name}</Heading>
             <span className="tile-summary">{summary}</span>
-            <strong className="tile-result">{result}</strong>
             <span className="tile-foot"><span>{kind}</span><span className={`status status-${status.toLowerCase().replace(' ', '-')}`}>{status}</span></span>
           </a>
         </li>

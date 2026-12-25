@@ -44,7 +44,7 @@ export function Home() {
             <p className="hero-hello">Hello, I’m</p>
             <h1>Syed Imadulla</h1>
             <p className="hero-role">Full-stack and AI developer</p>
-            <p className="hero-line">I build AI apps and take them from an idea to real users. About 63 teams used one at a live event. I’m open to internships and freelance work.</p>
+            <p className="hero-line">I build AI products people can trust, and take them from an idea to a released app. Open to internships and freelance work.</p>
             <div className="actions">
               <a className="btn btn-main" href="#projects">See my projects</a>
               <a className="btn" href={SITE.resume}>Read my resume</a>
@@ -74,9 +74,9 @@ export function Home() {
           <p className="about-lead">I’m a Computer Science student at SJCIT, class of 2028, from Karnataka. I like knowing how things work under the hood.</p>
           <p>Most of my projects start at a hackathon or with a real person’s problem. I usually take the idea, the backend and the AI part, and I keep building after the event ends.</p>
           <ul>
-            <li><strong>I start with the problem.</strong> I ask who gets hurt if the software is wrong, and only then pick the tools.</li>
-            <li><strong>I don’t let AI decide alone.</strong> It can suggest, but plain code has the last word on money, safety and facts.</li>
-            <li><strong>I show what broke.</strong> Most project pages here include something that went wrong and how I fixed it.</li>
+            <li><strong>Problem first.</strong> I work out who gets hurt when the software is wrong. Then I choose the tools.</li>
+            <li><strong>Code checks the AI.</strong> A model can suggest. Plain code decides about money, safety and facts.</li>
+            <li><strong>Ship, then fix.</strong> Most project pages here show something that broke and how I fixed it.</li>
           </ul>
         </div>
         <div className="reveal reveal-late"><Terminal onReplayBoot={() => setBooting(true)} /></div>
@@ -87,7 +87,7 @@ export function Home() {
         <div className="wrap">
           <div className="stack-head reveal">
             <h2>What I build with</h2>
-            <p>Put a disk in to see what’s on it.</p>
+            <p>Load a disk to see what’s on it.</p>
           </div>
           <div className="reveal reveal-late"><StackMachine /></div>
         </div>
@@ -97,7 +97,7 @@ export function Home() {
         <div className="wrap">
           <div className="stack-head reveal">
             <h2>Experience</h2>
-            <p>What I’ve done alongside my B.E. in Computer Science at SJCIT, 2024 to 2028.</p>
+            <p>Between classes for my B.E. in Computer Science at SJCIT, 2024 to 2028.</p>
           </div>
           <ol className="passes reveal">
             {experience.map((item) => (
@@ -119,7 +119,7 @@ export function Home() {
         <div className="wrap">
           <div className="stack-head reveal">
             <h2>Plugins you can use today</h2>
-            <p>Copy one line to add it to your AI assistant.</p>
+            <p>Copy one line, and it’s in your AI assistant.</p>
           </div>
           <div className="carts">
             {plugins.map((plugin) => <div key={plugin.name} className="reveal"><Cartridge plugin={plugin} /></div>)}

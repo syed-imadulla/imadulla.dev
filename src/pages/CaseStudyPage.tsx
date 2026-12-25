@@ -23,7 +23,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       </dl>
 
       <section className="case-row">
-        <h2>The problem</h2>
+        <h2>Problem</h2>
         <p className="case-problem">{study.problem}</p>
       </section>
 
@@ -34,7 +34,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
             <li key={node.name} className={node.key ? 'key' : undefined}><strong>{node.name}</strong><span>{node.detail}</span></li>
           ))}
         </ol>
-        <p className="fails"><strong>If something fails:</strong> {study.whenItFails}</p>
+        <p className="fails"><strong>When something fails:</strong> {study.whenItFails}</p>
       </section>
 
       <section>
@@ -46,7 +46,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               <p>{decision.why}</p>
               <dl>
                 <div><dt>Instead of</dt><dd>{decision.instead}</dd></div>
-                <div><dt>The downside</dt><dd>{decision.cost}</dd></div>
+                <div><dt>The cost</dt><dd>{decision.cost}</dd></div>
               </dl>
             </li>
           ))}
@@ -79,10 +79,10 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       )}
 
       <section className="case-row">
-        <h2>How it was tested</h2>
+        <h2>Tested</h2>
         <div className="bug">
           <p>{study.tested}</p>
-          <p><strong>What’s still weak:</strong> {study.limit}</p>
+          <p><strong>Known limit:</strong> {study.limit}</p>
         </div>
       </section>
 

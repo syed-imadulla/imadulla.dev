@@ -88,7 +88,7 @@ export function StackMachine() {
           )}
         </div>
         <div className="machine-chin">
-          <span className="machine-badge" aria-hidden="true"><i>~</i> IMADULLA<i>.</i>DEV</span>
+          <span className="machine-badge" aria-hidden="true"><i>~</i>SYED<i>_</i>IMADULLA</span>
           <span ref={slotRef} className={`machine-slot${loaded === null ? '' : ` disk-${loaded + 1}`}`} aria-hidden="true">{loaded !== null && <i key={loaded} />}</span>
           <button type="button" className="machine-eject" disabled={loaded === null} onClick={() => press(null)}>
             <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 1l6 7H1zM1 10.5h12V13H1z" /></svg>Eject
