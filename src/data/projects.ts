@@ -46,9 +46,9 @@ export const flova: FeaturedProject = {
   image: '/projects/flova.webp',
   imageAlt: 'FLOVA listening to someone say what they earned and spent',
   facts: [
-    ['Team', 'Started by four of us at a 24-hour hackathon'],
-    ['My part', 'The idea, the backend, and rebuilding it afterwards'],
-    ['Status', 'Released Android app'],
+    ['Team', 'Atharva, Supriya, Uday and me'],
+    ['My part', 'Led the idea, built the backend, still developing it'],
+    ['Status', 'From a 24-hour hackathon to an Android app'],
   ],
 };
 
@@ -84,6 +84,30 @@ export const tender: FeaturedProject = {
   ],
 };
 
+/** Engineering habits that show up in every featured project. */
+export const habits: { title: string; text: string; proof: [project: string, example: string][] }[] = [
+  {
+    title: 'AI suggests, something else decides',
+    text: 'I don’t let a model have the last word on anything that matters.',
+    proof: [['FLOVA', 'the person says yes before it saves'], ['CTS', 'rules check every challenge'], ['Tender Saathi', 'an officer accepts or rejects']],
+  },
+  {
+    title: 'Split the job into small specialists',
+    text: 'One part per job is easier to test, fix and trust.',
+    proof: [['FLOVA', 'a router and five agents'], ['CTS', 'one part writes, others check'], ['Tender Saathi', 'six separate stages']],
+  },
+  {
+    title: 'Answers come from real data',
+    text: 'If the facts don’t support it, it doesn’t get shown as fact.',
+    proof: [['FLOVA', 'every number is checked'], ['CTS', 'every resource is looked up'], ['Tender Saathi', 'only standards in the catalogue']],
+  },
+  {
+    title: 'Always have a next step',
+    text: 'AI services fail, so the app has to keep working without them.',
+    proof: [['FLOVA', 'other models, then a plain answer'], ['CTS', 'Groq, Gemini, then saved questions'], ['Tender Saathi', 'runs without internet']],
+  },
+];
+
 export const plugins: Plugin[] = [
   {
     name: 'Human Touch',
@@ -109,7 +133,7 @@ export const allProjects: Project[] = [
   { name: 'FLOVA', summary: 'Voice-first money companion', kind: 'App', status: 'Live', href: flova.page, tech: 'typescript react capacitor supabase postgres voice ai android team' },
   { name: 'Chaos to Solution', summary: 'A different challenge for every hackathon team', kind: 'App', status: 'Live', href: cts.page, tech: 'react node express mongodb groq gemini ai team cts' },
   { name: 'Tender Saathi', summary: 'Indian Standards for tenders', kind: 'App', status: 'Live', href: tender.page, tech: 'python flask react typescript sqlite search ai' },
-  { name: 'Praroha', summary: 'Grows one idea into a story world', kind: 'App', status: 'Live', href: 'https://praroha-ai.vercel.app', tech: 'python ai gemini storytelling team' },
+  { name: 'Praroha', summary: 'Grows one idea into a story world, by Team Supreme', kind: 'App', status: 'Live', href: 'https://praroha-ai.vercel.app', tech: 'python ai gemini storytelling team' },
   { name: 'Human Touch', summary: 'Clear writing in your own voice', kind: 'Plugin', status: 'Live', href: 'https://myhumantouch.vercel.app/', tech: 'python agent skill claude chatgpt writing' },
   { name: 'Hack Kit', summary: 'A teammate for hackathons', kind: 'Plugin', status: 'Live', href: 'https://syed-imadulla.github.io/hack-kit/', tech: 'python agent skill claude chatgpt' },
   { name: 'GitSync', summary: 'Deployments driven by a Git repository', kind: 'App', status: 'In progress', href: `${GH}/GitSync`, tech: 'typescript gitops docker devops' },

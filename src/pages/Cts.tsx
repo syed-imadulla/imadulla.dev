@@ -1,4 +1,4 @@
-import { Facts, Flow, NextProblem, ProjectTop, Step, Workflow } from '../components/ProjectPage';
+import { Facts, Flow, NextProblem, ProjectTop, Step, Systems, Team, Workflow } from '../components/ProjectPage';
 import { cts, tender } from '../data/projects';
 
 export function Cts() {
@@ -30,6 +30,14 @@ export function Cts() {
           { title: 'One resource', text: 'What they must use' },
         ]} />
       </Step>
+
+      <section className="step step-wide">
+        <h3>Built by two of us</h3>
+        <Team people={[
+          { name: 'Safiya', role: 'First build and front end', work: 'Got the project off the ground. She worked on the front end, set up the first backend and AI generation, and wrote the guide we used to run the event.' },
+          { name: 'Syed Imadulla', role: 'Idea, AI layer and backend', work: 'Came up with the format, then built the system that keeps challenges different, the resource checks, and the team and timer features.' },
+        ]} />
+      </section>
 
       <section className="step step-wide">
         <h3>What happens when a team asks</h3>
@@ -65,9 +73,16 @@ export function Cts() {
         ]} />
       </Step>
 
-      <Step title="Who did what">
-        <p>Safiya and I built this together as a team of two. The idea was mine. My work includes the system that keeps challenges different, the resource checks, and the team and timer features.</p>
-      </Step>
+      <section className="step step-wide">
+        <h3>The systems we used, and why</h3>
+        <Systems items={[
+          { job: 'Write challenges', how: 'A fast model first, a second provider if it fails.', name: 'Groq, then Gemini' },
+          { job: 'Stay on topic', how: 'Real example challenges are put in front of the AI before it writes.', name: '76 reference challenges' },
+          { job: 'Avoid repeats', how: 'Compares the wording, the kind of problem and the method.', name: 'Our own similarity checks' },
+          { job: 'Check links safely', how: 'Opens each resource, but never lets a link reach private systems.', name: 'A guarded fetcher' },
+          { job: 'Never give two teams the same one', how: 'The rule sits in the database, so two requests at the same moment can’t break it.', name: 'MongoDB unique index' },
+        ]} />
+      </section>
 
       <Step title="How we tested it">
         <p>The last big fix passed 299 backend and 74 front-end tests. The real test was the event itself.</p>

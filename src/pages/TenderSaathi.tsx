@@ -1,4 +1,4 @@
-import { Facts, NextProblem, ProjectTop, Step, Workflow } from '../components/ProjectPage';
+import { Facts, NextProblem, ProjectTop, Step, Systems, Workflow } from '../components/ProjectPage';
 import { flova, tender } from '../data/projects';
 
 export function TenderSaathi() {
@@ -42,6 +42,18 @@ export function TenderSaathi() {
       <Step title="When it isn’t sure">
         <p>It says so. If a tender asks for “pipes” with no size or pressure, it asks for the missing details. If only the title matches, it tells the officer to read the official document first.</p>
       </Step>
+
+      <section className="step step-wide">
+        <h3>The systems behind it, and why</h3>
+        <Systems items={[
+          { job: 'Read any tender', how: 'Takes the text from a PDF, or reads a photo of the page.', name: 'PDF reader and OCR' },
+          { job: 'Find by exact words', how: 'Catches standard numbers and technical terms.', name: 'Keyword search' },
+          { job: 'Find by meaning', how: 'Catches the same thing described in different words.', name: 'Embeddings' },
+          { job: 'Block impossible matches', how: 'Rejects, for example, PVC pipes for steam at 220 °C.', name: 'Safety rules, not AI' },
+          { job: 'Show related standards', how: 'Links a standard to its test methods and installation guides.', name: 'Standards graph' },
+          { job: 'Work without internet', how: 'The catalogue and the search both run locally.', name: 'Local database' },
+        ]} />
+      </section>
 
       <Step title="How it was tested">
         <p>On a small set of 20 tender cases, the right standard came first 90% of the time. I don’t treat that as real-world accuracy. The set is small, and no outside expert has checked its answers yet.</p>

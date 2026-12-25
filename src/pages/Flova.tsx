@@ -1,4 +1,5 @@
-import { Facts, NextProblem, ProjectTop, Step, Workflow } from '../components/ProjectPage';
+import { AgentMap } from '../components/AgentMap';
+import { Facts, NextProblem, ProjectTop, Step, Systems, Team, Workflow } from '../components/ProjectPage';
 import { cts, flova } from '../data/projects';
 
 const SCREENS = [
@@ -18,9 +19,9 @@ export function Flova() {
         </div>
         <Facts items={[
           ['Where it started', 'The Big Hack 2.0, a 24-hour hackathon'],
-          ['Team then', 'Four of us'],
-          ['Since then', 'I rebuilt it and keep developing it'],
+          ['Team', 'Atharva, Supriya, Uday and me'],
           ['Now', 'Released Android app, in five languages'],
+          ['AI design', 'Five specialist agents and a number checker'],
         ]} />
       </div>
 
@@ -31,10 +32,25 @@ export function Flova() {
         <p>He has one question: <strong>can I spend this today and still pay what I owe?</strong> Budget apps can’t answer it, because they expect a monthly salary. Ravi is an example person we designed for, not a real user.</p>
       </Step>
 
+      <Step title="How we chose it">
+        <p>We had 24 hours and nine problem statements. We compared the evidence behind each one, tested the three strongest with <a href="https://github.com/syed-imadulla/hack-kit">Hack Kit</a>, and picked irregular income. It had the clearest proof that people really struggle with it.</p>
+      </Step>
+
       <Step title="Our approach">
         <p>We replaced the monthly budget with one number for today. The hard part is trust. A wrong number means a missed rent, and AI makes mistakes.</p>
-        <p>So we split the work: <strong>AI only listens and suggests. The person decides. Plain code does the maths.</strong></p>
+        <p>So we split the work: <strong>AI listens and suggests. The person decides. Plain code does the maths.</strong></p>
+        <p>Atharva wrote that down as a rule for the whole team during the hackathon, and Uday built the first voice screen that followed it. FLOVA still works that way.</p>
       </Step>
+
+      <section className="step step-wide">
+        <h3>Built by four of us</h3>
+        <Team people={[
+          { name: 'Atharva G Joshi', role: 'Money engine', work: 'Wrote the first money engine: the balance, the day-by-day forecast, and keeping customer money separate. He also set the rules for what AI is allowed to pass on, and kept our work merging safely. His code still runs at the centre of the app.' },
+          { name: 'Supriya B', role: 'Front end', work: 'Gave FLOVA its first face. She built the landing page and turned seven bare screens into an app people could use, all inside the hackathon.' },
+          { name: 'Uday M Nalbhalwar', role: 'Voice and AI', work: 'Built the first version of what FLOVA is known for: speak, check the entry, then save. He also built WISH, the savings goals, which is still in the app.' },
+          { name: 'Syed Imadulla', role: 'Lead and backend', work: 'Led the idea and the plan, and built the backend and database. Since the hackathon I’ve kept developing it, from the voice flow and the screens to the Android release.' },
+        ]} />
+      </section>
 
       <section className="step step-wide">
         <h3>What happens after you speak</h3>
@@ -49,6 +65,13 @@ export function Flova() {
         ]} />
       </section>
 
+      <section className="step step-wide">
+        <h3>The agents behind “Ask FLOVA”</h3>
+        <p className="wide-text">You can also ask it a question. One AI model trying to do everything is hard to trust, so the job is split between small specialists. They can only read your data, never change it.</p>
+        <AgentMap />
+        <p className="wide-text">The five specialists are plain code, not five chatbots. They look up facts and pass them on. <strong>AI is used once, to turn those facts into a sentence.</strong> If that sentence contains a number the facts don’t have, FLOVA throws it away and gives a simple answer without AI.</p>
+      </section>
+
       <Step title="What went wrong">
         <h4>It saved ₹2,000 that nobody said</h4>
         <p>Someone said in Hindi that they had spent all their borrowed money. They never said an amount, but the app saved ₹2,000. For a money app, that is the worst kind of mistake.</p>
@@ -58,15 +81,18 @@ export function Flova() {
         <p><strong>The fix:</strong> today’s limit is now set from the money you had before today’s spending. Every rupee you spend comes straight off it.</p>
       </Step>
 
-      <Step title="Who did what">
-        <p>We built the first version together in 24 hours. I’d say that was about 20% of what FLOVA is today.</p>
-        <dl className="rows people">
-          <div><dt>Me</dt><dd>The idea and the plan, choosing the problem, and the backend. After the hackathon I reworked the whole flow, rebuilt the front end and took it to an Android release.</dd></div>
-          <div><dt>Uday M Nalbhalwar</dt><dd>The AI integration during the hackathon</dd></div>
-          <div><dt>Supriya B</dt><dd>The first front end</dd></div>
-          <div><dt>Atharva G Joshi</dt><dd>The first pieces of the money engine, merging pull requests safely and fixing what broke</dd></div>
-        </dl>
-      </Step>
+      <section className="step step-wide">
+        <h3>The systems we used, and why</h3>
+        <Systems items={[
+          { job: 'Hear people', how: 'Turns speech into text, even when Hindi and English are mixed.', name: 'Whisper, on Groq' },
+          { job: 'Understand them', how: 'If one AI model is down or retired, it tries the next one.', name: 'Several language models, on Groq' },
+          { job: 'Read bills', how: 'Reads a photo, then checks that the items add up to the total.', name: 'A vision model and our own checks' },
+          { job: 'Reply out loud', how: 'Speaks back in Indian languages.', name: 'Sarvam' },
+          { job: 'Decide on money', how: 'Runs on the phone and never asks AI.', name: 'Our own engine' },
+          { job: 'Keep data private', how: 'The database itself stops one person from reading another’s records.', name: 'Postgres on Supabase' },
+          { job: 'Control cost and misuse', how: 'Limits how often each person can call the AI, and keeps the keys off the phone.', name: 'Server functions' },
+        ]} />
+      </section>
 
       <Step title="How I used AI">
         <p>I code with Claude as an assistant, and those commits are marked in the repository. The project has 990 automated checks, covering the app, the database rules and the voice service, so a change that breaks the money maths shows up.</p>

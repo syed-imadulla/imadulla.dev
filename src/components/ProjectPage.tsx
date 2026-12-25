@@ -77,3 +77,31 @@ export function NextProblem({ project }: { project: FeaturedProject }) {
     </a>
   );
 }
+
+export interface Teammate { name: string; role: string; work: ReactNode }
+
+/** Everyone gets the same space, in the order given. */
+export function Team({ people }: { people: Teammate[] }) {
+  return (
+    <ul className={`team team-${people.length}`}>
+      {people.map((person) => (
+        <li key={person.name} className="card">
+          <h4>{person.name}</h4>
+          <p className="team-role">{person.role}</p>
+          <p>{person.work}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** What each system is for, before what it is called. */
+export function Systems({ items }: { items: { job: string; how: string; name: string }[] }) {
+  return (
+    <dl className="systems">
+      {items.map((item) => (
+        <div key={item.job}><dt>{item.job}</dt><dd>{item.how}</dd><dd className="system-name">{item.name}</dd></div>
+      ))}
+    </dl>
+  );
+}

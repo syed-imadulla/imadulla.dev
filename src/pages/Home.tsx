@@ -4,7 +4,7 @@ import { CopyCommand } from '../components/CopyCommand';
 import { DeveloperAnimation } from '../components/DeveloperAnimation/DeveloperAnimation';
 import { PlayBreak } from '../components/PlayBreak';
 import { Terminal } from '../components/Terminal';
-import { cts, flova, plugins, tender, type FeaturedProject } from '../data/projects';
+import { cts, flova, habits, plugins, tender, type FeaturedProject } from '../data/projects';
 import { SITE } from '../data/site';
 
 function ProjectCard({ project, wide }: { project: FeaturedProject; wide?: boolean }) {
@@ -66,6 +66,21 @@ export function Home() {
         <p className="more"><a href="/projects/">See all my projects</a></p>
       </section>
 
+      <section id="habits" className="wrap habits">
+        <h2>What I carry into every project</h2>
+        <p className="lead">The tools change. These four ideas don’t.</p>
+        <ul>
+          {habits.map((habit) => (
+            <li key={habit.title}>
+              <div><h3>{habit.title}</h3><p>{habit.text}</p></div>
+              <dl>
+                {habit.proof.map(([project, example]) => <div key={project}><dt>{project}</dt><dd>{example}</dd></div>)}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <svg className="torn" aria-hidden="true" viewBox="0 0 1280 26" preserveAspectRatio="none"><path d={TORN} /></svg>
       <section id="plugins" className="plugins">
         <div className="wrap">
@@ -91,7 +106,7 @@ export function Home() {
         <h2>About me</h2>
         <div>
           <p>I’m a Computer Science student at SJC Institute of Technology in Karnataka, graduating in 2028. I like starting from a problem someone really has, then building the whole thing, from the database to the screen.</p>
-          <p>Most of my work uses React, TypeScript, Node.js, Python, Supabase and MongoDB. I practise data structures and algorithms in C++.</p>
+          <p>Lately that means AI products that have to be right: voice apps, multi-agent systems and search over real documents. I pick the tools to fit the problem.</p>
           <p>I’m open to internships. <a href={`mailto:${SITE.email}`}>Email me</a> if you have one in mind.</p>
         </div>
       </section>
