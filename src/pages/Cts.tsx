@@ -1,0 +1,79 @@
+import { Facts, Flow, NextProblem, ProjectTop, Step, Workflow } from '../components/ProjectPage';
+import { cts, tender } from '../data/projects';
+
+export function Cts() {
+  return (
+    <div className="wrap project-page">
+      <ProjectTop project={cts} liveLabel="Open the app" intro="About 63 teams needed different challenges of the same level. We built an app that made one for each." />
+
+      <div className="project-media">
+        <img className="shot" src={cts.image} alt={cts.imageAlt} width={1280} height={800} />
+        <Facts items={[
+          ['Used by', 'About 63 teams at a real event'],
+          ['Made for', 'IEEE Computer Society student branch, SJCIT'],
+          ['Team', 'Safiya and me'],
+          ['Status', 'Completed'],
+        ]} />
+      </div>
+
+      <h2 className="built">How it was built</h2>
+
+      <Step title="The problem">
+        <p>Every team at the event had to get its own challenge. If two teams got the same one, or one was much easier, it wouldn’t be fair.</p>
+      </Step>
+
+      <Step title="My idea">
+        <p>Each team picks a theme. The app gives them three things, and they combine them into one solution in the time given.</p>
+        <Flow joiner="plus" items={[
+          { title: 'One problem', text: 'What to solve' },
+          { title: 'One restriction', text: 'What they can’t do' },
+          { title: 'One resource', text: 'What they must use' },
+        ]} />
+      </Step>
+
+      <section className="step step-wide">
+        <h3>What happens when a team asks</h3>
+        <Workflow items={[
+          { title: 'The app prepares the AI', text: 'It shows the AI good examples for that theme, and the ideas other teams already got.', sample: <p>Theme: <b>FinTech</b></p> },
+          { title: 'The AI writes a challenge', text: 'Every team gets the same rules on size and time, so the level stays close.', sample: <p>Problem + restriction + resource</p> },
+          { title: 'The app checks it', text: 'Does it follow the event rules? Is the resource real, and does its page open?', sample: <p>Rules <mark>pass</mark> Resource <mark>pass</mark></p> },
+          { title: 'It compares it with the others', text: 'If it is too close to another challenge, the AI has to try again.', sample: <p>Too similar? <b>Try again</b></p> },
+          { title: 'The team gets it', text: 'The database refuses an exact copy inside the same event.', sample: <p><mark>One team, one challenge</mark></p> },
+        ]} />
+      </section>
+
+      <Step title="What went wrong">
+        <h4>The AI kept repeating itself</h4>
+        <p>Challenges sounded different but asked for the same thing, mostly in FinTech. Comparing words was not enough.</p>
+        <p><strong>The fix:</strong> I compared the kind of problem and the method behind it, not only the wording.</p>
+        <h4>Then our checker blocked good challenges</h4>
+        <div className="before-after">
+          <p><mark>No</mark> backend servers, database connections, or <em>paid APIs</em> are permitted</p>
+          <p>Before: rejected</p>
+          <p>After: <mark>accepted</mark></p>
+        </div>
+        <p>It saw a banned phrase like “paid APIs” and missed the “no” at the start of the sentence. So teams would only have got our saved questions.</p>
+        <p><strong>The fix:</strong> the checker now reads the words around a banned phrase before it decides.</p>
+      </Step>
+
+      <Step title="If the AI fails">
+        <p>An event can’t stop because an API is down, so there is always a next step.</p>
+        <Flow items={[
+          { title: 'Groq', text: 'Tries first', tone: 'dark' },
+          { title: 'Gemini', text: 'Second try' },
+          { title: 'Saved questions', text: 'Always ready', tone: 'yellow' },
+        ]} />
+      </Step>
+
+      <Step title="Who did what">
+        <p>Safiya and I built this together as a team of two. The idea was mine. My work includes the system that keeps challenges different, the resource checks, and the team and timer features.</p>
+      </Step>
+
+      <Step title="How we tested it">
+        <p>The last big fix passed 299 backend and 74 front-end tests. The real test was the event itself.</p>
+      </Step>
+
+      <NextProblem project={tender} />
+    </div>
+  );
+}

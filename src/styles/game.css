@@ -1,0 +1,188 @@
+/* ── Rectangular game box ── */
+.game-box-wrapper {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--ink);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Canvas wrapper — bounded rectangle */
+.game-canvas-container-new {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Override the rect variant inside the box */
+.game-canvas-rect {
+  height: 400px;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.game-canvas-new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Game Score Bar Header ── */
+.game-score-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.score-stat-card {
+  flex: 1;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.score-stat-card.highlight {
+  background: var(--yellow);
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.stat-val {
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.game-intro-new {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--ink);
+  padding: 14px 24px;
+  line-height: 1.7;
+  z-index: 3;
+  pointer-events: none;
+  width: max-content;
+  max-width: 90%;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.game-perfect-new {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-title);
+  font-size: 1.4em;
+  font-weight: 900;
+  color: #dc2626;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+.game-over-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffe81f; /* Arcade yellow */
+  font-family: var(--font-title);
+  font-size: 2.1em;
+  font-weight: 350;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  z-index: 4;
+  text-shadow: 
+    4px 0px 0px #d32f2f,
+    -4px 0px 0px #d32f2f,
+    0px 4px 0px #d32f2f,
+    0px -4px 0px #d32f2f,
+    4px 4px 0px #d32f2f,
+    -4px -4px 0px #d32f2f,
+    4px -4px 0px #d32f2f,
+    -4px 4px 0px #d32f2f;
+  pointer-events: none;
+}
+
+/* ── Game Bottom Controls and Action Button ── */
+.game-bottom-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.game-action-btn {
+  width: 100%;
+  max-width: 220px;
+  min-height: 46px;
+  background-color: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px var(--ink);
+  transition: all 0.1s ease;
+}
+
+.game-action-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink);
+  background-color: #f8fafc;
+}
+
+.game-action-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+

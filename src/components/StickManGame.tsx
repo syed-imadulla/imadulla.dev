@@ -584,3 +584,4 @@ export function StickManGame() {
         </motion.div>
   );
 }
+export default StickManGame;

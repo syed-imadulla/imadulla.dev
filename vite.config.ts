@@ -4,18 +4,19 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
+  build: { copyPublicDir: !isSsrBuild },
   plugins: [
     react(),
-    VitePWA({
+    !isSsrBuild && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'og-image.png'],
       manifest: {
         name: 'Syed Imadulla Portfolio',
         short_name: 'Imadulla',
         description: "Explore Syed Imadulla's portfolio, projects, skills, and web development work.",
-        theme_color: '#06070b',
-        background_color: '#06070b',
+        theme_color: '#0B1F24',
+        background_color: '#0B1F24',
         display: 'standalone',
         start_url: '/',
         scope: '/',
@@ -34,37 +35,16 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,pdf}'],
-        globIgnores: ['**/node_modules/**/*', 'links/**'],   // the Instagram link page must always be fresh
-        navigateFallbackDenylist: [/^\/links/],
+        globPatterns: ['**/*.{js,css,svg,webp,woff2}'],
+        globIgnores: ['**/node_modules/**/*', 'links/**', 'illustrations/**'],   // the Instagram link page must always be fresh
+        navigateFallback: null,   // every page has its own HTML file
+        cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'gstatic-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
+            // Pages: newest version first, saved copy when offline
+            urlPattern: ({ request, url }) => request.mode === 'navigate' && !url.pathname.startsWith('/links'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'pages', networkTimeoutSeconds: 4 }
           },
           {
             urlPattern: /\/illustrations\/developer\/.*\.webp$/i,
@@ -84,4 +64,4 @@ export default defineConfig({
       }
     })
   ],
-})
+}))
