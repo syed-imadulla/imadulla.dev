@@ -87,11 +87,11 @@ export const flovaStudy: CaseStudy = {
 export const ctsStudy: CaseStudy = {
   project: cts,
   liveLabel: 'Open the app',
-  intro: 'Gave about 63 hackathon teams a different challenge each, during a live event.',
+  intro: 'Gave 31 hackathon teams a different challenge each, during a live event.',
   facts: [
     ['My role', 'Idea, AI layer and backend'],
     ['Team', 'Two people'],
-    ['Proof', 'Used live by about 63 teams'],
+    ['Proof', 'Used live by 31 teams'],
     ['Stack', 'React, Node.js, MongoDB, Groq, Gemini'],
   ],
   problem: 'Every team needed its own problem, restriction and resource. They had to be about equally hard and never repeat, and a hall full of students couldn’t wait for a slow or broken AI.',
@@ -132,7 +132,7 @@ export const ctsStudy: CaseStudy = {
     cause: 'It searched for banned phrases without reading the words around them, so only stored challenges came through.',
     fix: 'It now reads 120 characters before the phrase and 80 after, and understands words like “no”, “without” and “prohibited”.',
   },
-  tested: '299 backend and 74 front-end tests passed on that fix. About 63 teams used the app at the event.',
+  tested: '299 backend and 74 front-end tests passed on that fix. 31 teams used the app at the event.',
   limit: '“Same level” comes from shared rules. We didn’t measure how hard each team found its challenge.',
   people: [
     ['Safiya', 'First backend and AI generation, front end and event guide'],
