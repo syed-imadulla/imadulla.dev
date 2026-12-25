@@ -1,16 +1,22 @@
 export type Kind = 'App' | 'Plugin' | 'Experiment' | 'Learning';
 export type Status = 'Live' | 'In progress' | 'Code only';
 
-export interface FeaturedProject {
+export interface ProjectInfo {
   name: string;
   /** The question the project answers. It is also the link into the page from the project before it. */
   question: string;
-  summary: string;
   page: string;
-  live: string;
+  /** Leave out when there is no public site. */
+  live?: string;
   code: string;
   image: string;
   imageAlt: string;
+}
+
+/** A project that also gets a large card on the home page. */
+export interface FeaturedProject extends ProjectInfo {
+  live: string;
+  summary: string;
   facts: [label: string, value: string][];
 }
 
@@ -19,7 +25,7 @@ export interface Project {
   summary: string;
   kind: Kind;
   status: Status;
-  href: string;
+  info: ProjectInfo;
   /** Extra words the search box should match. */
   tech: string;
 }
@@ -31,7 +37,7 @@ export interface Plugin {
   install: string;
   worksIn: string;
   logo: string;
-  href: string;
+  page: string;
 }
 
 const GH = 'https://github.com/syed-imadulla';
@@ -81,6 +87,92 @@ export const tender: FeaturedProject = {
   ],
 };
 
+export const praroha: ProjectInfo = {
+  name: 'Praroha',
+  question: 'Which parts of this story did AI write?',
+  page: '/projects/praroha/',
+  live: 'https://praroha-ai.vercel.app',
+  code: `${GH}/Praroha`,
+  image: '/projects/praroha.webp',
+  imageAlt: 'A Praroha story world with three parts locked by the writer',
+};
+
+export const humanTouch: ProjectInfo = {
+  name: 'Human Touch',
+  question: 'Did the AI edit change what I meant?',
+  page: '/projects/human-touch/',
+  live: 'https://myhumantouch.vercel.app/',
+  code: `${GH}/Human-Touch`,
+  image: '/projects/human-touch-site.webp',
+  imageAlt: 'The Human Touch website marking up a draft',
+};
+
+export const hackKit: ProjectInfo = {
+  name: 'Hack Kit',
+  question: 'Will this idea survive the judges?',
+  page: '/projects/hack-kit/',
+  live: 'https://syed-imadulla.github.io/hack-kit/',
+  code: `${GH}/hack-kit`,
+  image: '/projects/hack-kit-site.webp',
+  imageAlt: 'The Hack Kit website with its install commands',
+};
+
+export const gitsync: ProjectInfo = {
+  name: 'GitSync',
+  question: 'Is the server running what Git says?',
+  page: '/projects/gitsync/',
+  code: `${GH}/GitSync`,
+  image: '/projects/gitsync.webp',
+  imageAlt: 'GitSync showing that the running app matches Git',
+};
+
+export const saveit: ProjectInfo = {
+  name: 'SAVEit',
+  question: 'Where was that reel about Docker?',
+  page: '/projects/saveit/',
+  code: `${GH}/SAVEit`,
+  image: '/projects/saveit.webp',
+  imageAlt: 'The SAVEit library with sample videos',
+};
+
+export const studyflow: ProjectInfo = {
+  name: 'StudyFlow AI',
+  question: 'What should I study first today?',
+  page: '/projects/studyflow-ai/',
+  code: `${GH}/StudyFlow-Ai`,
+  image: '/projects/studyflow.webp',
+  imageAlt: 'The StudyFlow AI dashboard with sample goals',
+};
+
+export const pebloTv: ProjectInfo = {
+  name: 'Peblo TV',
+  question: 'What if publishing crashes halfway?',
+  page: '/projects/peblo-tv/',
+  code: `${GH}/Content-Management-System`,
+  image: '/projects/peblo-tv.webp',
+  imageAlt: 'A show page in Peblo TV with placeholder artwork',
+};
+
+export const minis: ProjectInfo = {
+  name: 'Minis',
+  question: 'How much can I build without a framework?',
+  page: '/projects/minis/',
+  live: 'https://minisx.netlify.app/',
+  code: `${GH}/Minis`,
+  image: '/projects/minis.webp',
+  imageAlt: 'The Minis home page with a counter, a calculator and a to-do board',
+};
+
+export const cheatsheets: ProjectInfo = {
+  name: 'CheatsheetsHub',
+  question: 'How do I write a pointer in C again?',
+  page: '/projects/cheatsheetshub/',
+  live: 'https://cheatsheetshub.netlify.app/',
+  code: `${GH}/CheetsheetsHub`,
+  image: '/projects/cheatsheetshub.webp',
+  imageAlt: 'CheatsheetsHub with sticky notes for C, C++, Python and JavaScript',
+};
+
 /** Each number can be checked at its link. */
 export const highlights: { number: string; text: string; href: string }[] = [
   { number: '~63', text: 'teams used my hackathon app at one live event', href: '/projects/chaos-to-solution/' },
@@ -107,7 +199,7 @@ export const plugins: Plugin[] = [
     install: 'npx skills add syed-imadulla/Human-Touch',
     worksIn: 'Works in Claude, ChatGPT, Antigravity and Codex',
     logo: '/projects/human-touch.webp',
-    href: `${GH}/Human-Touch`,
+    page: humanTouch.page,
   },
   {
     name: 'Hack Kit',
@@ -116,21 +208,21 @@ export const plugins: Plugin[] = [
     install: 'npx github:syed-imadulla/hack-kit',
     worksIn: 'Works in Claude, ChatGPT and Antigravity',
     logo: '/projects/hack-kit.webp',
-    href: `${GH}/hack-kit`,
+    page: hackKit.page,
   },
 ];
 
 export const allProjects: Project[] = [
-  { name: 'FLOVA', summary: 'Voice-first money companion', kind: 'App', status: 'Live', href: flova.page, tech: 'typescript react capacitor supabase postgres voice ai android team' },
-  { name: 'Chaos to Solution', summary: 'A different challenge for every hackathon team', kind: 'App', status: 'Live', href: cts.page, tech: 'react node express mongodb groq gemini ai team cts' },
-  { name: 'Tender Saathi', summary: 'Indian Standards for tenders', kind: 'App', status: 'Live', href: tender.page, tech: 'python flask react typescript sqlite search ai' },
-  { name: 'Praroha', summary: 'Grows one idea into a story world, by Team Supreme', kind: 'App', status: 'Live', href: 'https://praroha-ai.vercel.app', tech: 'python ai gemini storytelling team' },
-  { name: 'Human Touch', summary: 'Clear writing in your own voice', kind: 'Plugin', status: 'Live', href: 'https://myhumantouch.vercel.app/', tech: 'python agent skill claude chatgpt writing' },
-  { name: 'Hack Kit', summary: 'A teammate for hackathons', kind: 'Plugin', status: 'Live', href: 'https://syed-imadulla.github.io/hack-kit/', tech: 'python agent skill claude chatgpt' },
-  { name: 'GitSync', summary: 'Deployments driven by a Git repository', kind: 'App', status: 'In progress', href: `${GH}/GitSync`, tech: 'typescript gitops docker devops' },
-  { name: 'SAVEit', summary: 'Turns saved reels into searchable notes', kind: 'App', status: 'In progress', href: `${GH}/SAVEit`, tech: 'typescript ai' },
-  { name: 'StudyFlow AI', summary: 'Study planner for students', kind: 'App', status: 'Code only', href: `${GH}/StudyFlow-Ai`, tech: 'javascript node express mongodb ai' },
-  { name: 'Peblo TV', summary: 'Streaming site with its own content manager', kind: 'App', status: 'Code only', href: `${GH}/Content-Management-System`, tech: 'react fastapi postgresql python cms' },
-  { name: 'Minis', summary: 'Small, playful web experiments', kind: 'Experiment', status: 'Live', href: 'https://minisx.netlify.app/', tech: 'html css javascript' },
-  { name: 'CheatsheetsHub', summary: 'Programming cheat sheets in one place', kind: 'Learning', status: 'Live', href: 'https://cheatsheetshub.netlify.app/', tech: 'html css javascript' },
+  { name: 'FLOVA', summary: 'Voice-first money companion', kind: 'App', status: 'Live', info: flova, tech: 'typescript react capacitor supabase postgres voice ai android team' },
+  { name: 'Chaos to Solution', summary: 'A different challenge for every hackathon team', kind: 'App', status: 'Live', info: cts, tech: 'react node express mongodb groq gemini ai team cts' },
+  { name: 'Tender Saathi', summary: 'Indian Standards for tenders', kind: 'App', status: 'Live', info: tender, tech: 'python flask react typescript sqlite search ai' },
+  { name: 'Praroha', summary: 'Grows one idea into a story world, by Team Supreme', kind: 'App', status: 'Live', info: praroha, tech: 'python ai gemini storytelling team' },
+  { name: 'Human Touch', summary: 'Clear writing in your own voice', kind: 'Plugin', status: 'Live', info: humanTouch, tech: 'python agent skill claude chatgpt writing' },
+  { name: 'Hack Kit', summary: 'A teammate for hackathons', kind: 'Plugin', status: 'Live', info: hackKit, tech: 'python agent skill claude chatgpt' },
+  { name: 'GitSync', summary: 'Keeps a server matching its Git repository', kind: 'App', status: 'Code only', info: gitsync, tech: 'typescript gitops docker devops' },
+  { name: 'SAVEit', summary: 'Turns saved reels into searchable notes', kind: 'App', status: 'In progress', info: saveit, tech: 'typescript ai' },
+  { name: 'StudyFlow AI', summary: 'Study planner for students', kind: 'App', status: 'Code only', info: studyflow, tech: 'javascript node express mongodb ai' },
+  { name: 'Peblo TV', summary: 'Streaming site with its own content manager', kind: 'App', status: 'Code only', info: pebloTv, tech: 'react fastapi postgresql python cms' },
+  { name: 'Minis', summary: 'Small, playful web experiments', kind: 'Experiment', status: 'Live', info: minis, tech: 'html css javascript' },
+  { name: 'CheatsheetsHub', summary: 'Programming cheat sheets in one place', kind: 'Learning', status: 'Live', info: cheatsheets, tech: 'html css javascript' },
 ];

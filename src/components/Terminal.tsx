@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { allProjects, cts, tender } from '../data/projects';
 import { SITE } from '../data/site';
 
-const PAGES: Record<string, string> = {
-  flova: '/projects/flova/',
-  cts: '/projects/chaos-to-solution/',
-  'chaos-to-solution': '/projects/chaos-to-solution/',
-  tender: '/projects/tender-saathi/',
-  'tender-saathi': '/projects/tender-saathi/',
-};
+/** "flova", "tender-saathi" and so on, taken from each project's address. */
+const PAGES: Record<string, string> = Object.fromEntries(allProjects.map(({ info }) => [info.page.split('/')[2], info.page]));
+const NAMES = Object.keys(PAGES).join('  ');
+PAGES.cts = cts.page;
+PAGES.tender = tender.page;
 
 interface Line { command: string; output: string }
 
@@ -18,7 +17,7 @@ function run(raw: string, replayBoot: () => void): string | null {
 
   switch (command) {
     case 'help': return 'ls, open <project>, projects, plugins, resume, contact, play, boot, clear';
-    case 'ls': return 'flova  cts  tender-saathi';
+    case 'ls': return NAMES;
     case 'open':
     case 'cd':
       if (PAGES[argument]) return go(PAGES[argument]);

@@ -139,7 +139,6 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .rows dt { font-weight: 600; }
 .card-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 0 22px; font-weight: 600; }
 .card-links a { padding: 10px 0; }
-.more { margin-top: 44px; font-size: 19px; font-weight: 600; }
 
 /* Plugins */
 .torn { display: block; width: 100%; height: 26px; margin-bottom: -1px; fill: var(--ink); }
@@ -234,11 +233,15 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); letter-spacing: -0.02em; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .filters button { min-height: 50px; padding: 0 18px; border: 2px solid var(--ink); background: var(--card); font-weight: 600; }
 .filters button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 26px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 26px; }
 .tiles li { display: grid; }
 .tiles a { display: flex; flex-direction: column; min-height: 176px; padding: 20px 20px 18px; background: var(--card); color: var(--ink); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); text-decoration: none; font-size: 16px; line-height: 1.4; transition: transform .12s, box-shadow .12s; }
 .tiles a:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
-.tiles strong { font: 700 25px/1.1 var(--font-title); margin-bottom: 8px; }
+.tiles img { width: calc(100% + 40px); max-width: none; height: auto; margin: -20px -20px 18px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 2px solid var(--ink); }
+.tiles h2, .tiles h3 { font: 700 25px/1.1 var(--font-title); margin: 0 0 8px; }
+.more-projects { padding-bottom: 96px; }
+.more-projects h2 { margin-bottom: 32px; }
+.more-projects .btn { margin-top: 36px; }
 .tile-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; font: 400 14px/1.5 var(--font-mono); }
 .status { padding: 2px 8px; border: 1px solid var(--ink); }
 .status-live { background: var(--ink); color: var(--yellow); }

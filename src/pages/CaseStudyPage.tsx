@@ -1,7 +1,7 @@
 import type { CaseStudy } from '../data/caseStudies';
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
-  const { project, bug, next } = study;
+  const { project, bug, wouldChange, next } = study;
   return (
     <div className="wrap case">
       <p className="back"><a href="/projects/">Back to all projects</a></p>
@@ -11,8 +11,8 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           <h1>{project.name}</h1>
           <p className="lead">{study.intro}</p>
           <div className="actions">
-            <a className="btn btn-main" href={project.live}>{study.liveLabel}</a>
-            <a className="btn" href={project.code}>See the code</a>
+            {project.live && <a className="btn btn-main" href={project.live}>{study.liveLabel}</a>}
+            <a className={project.live ? 'btn' : 'btn btn-main'} href={project.code}>See the code</a>
           </div>
         </div>
         <img src={project.image} alt={project.imageAlt} width={1280} height={800} />
@@ -53,19 +53,30 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         </ul>
       </section>
 
-      <section className="case-row">
-        <h2>What broke</h2>
-        <div className="bug">
-          <h3>{bug.title}</h3>
-          <dl className="trace">
-            <div><dt>input</dt><dd>{bug.input}</dd></div>
-            <div><dt>before</dt><dd className="bad">{bug.before}</dd></div>
-            <div><dt>after</dt><dd className="good">{bug.after}</dd></div>
-          </dl>
-          <p><strong>Cause:</strong> {bug.cause}</p>
-          <p><strong>Fix:</strong> {bug.fix}</p>
-        </div>
-      </section>
+      {bug && (
+        <section className="case-row">
+          <h2>What broke</h2>
+          <div className="bug">
+            <h3>{bug.title}</h3>
+            <dl className="trace">
+              <div><dt>input</dt><dd>{bug.input}</dd></div>
+              <div><dt>before</dt><dd className="bad">{bug.before}</dd></div>
+              <div><dt>after</dt><dd className="good">{bug.after}</dd></div>
+            </dl>
+            <p><strong>Cause:</strong> {bug.cause}</p>
+            <p><strong>Fix:</strong> {bug.fix}</p>
+          </div>
+        </section>
+      )}
+
+      {wouldChange && (
+        <section className="case-row">
+          <h2>What I’d change now</h2>
+          <div className="bug">
+            {wouldChange.map(([title, detail]) => <p key={title}><strong>{title}:</strong> {detail}</p>)}
+          </div>
+        </section>
+      )}
 
       <section className="case-row">
         <h2>Tested</h2>
