@@ -70,6 +70,33 @@
   .plugins.screen { padding-block: 72px 112px; }
 }
 
+/* 404: the scene stands on the footer */
+main:has(.lost) { display: grid; }
+.lost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px 48px; align-items: center; }
+.lost-text { padding-block: 32px 48px; }
+.lost h1 { font-size: clamp(2.3rem, 1.2rem + 3.2vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+.lost .actions { margin-top: 28px; }
+.lost-line { display: inline-block; max-width: 100%; margin-bottom: 24px; padding: 10px 16px; background: var(--ink); color: var(--paper); box-shadow: 5px 5px 0 var(--coral); font: 400 16px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.lost-line b { color: var(--coral); }
+.lost-line span { color: var(--yellow); }
+.lost-scene { position: relative; align-self: end; }
+.lost-scene svg { display: block; width: 100%; height: auto; }
+.lost-zero { transform-box: fill-box; transform-origin: center; transform: translateY(26px) rotate(17deg); animation: zero-falls .9s cubic-bezier(.5, 0, .8, .6) .5s backwards; }
+@keyframes zero-falls { from { transform: translateY(-65px); } 25% { transform: translateY(-65px) rotate(-3deg); } 45% { transform: translateY(-65px) rotate(4deg); } }
+.lost-stick { transform-box: fill-box; transform-origin: left center; transform: rotate(9deg); animation: stick-dips 1.6s ease-in-out 1.6s infinite alternate; }
+@keyframes stick-dips { from { transform: rotate(9deg); } to { transform: rotate(13deg); } }
+.lost-play { position: absolute; left: 36%; top: 3%; min-height: 44px; padding: 4px 16px; background: var(--yellow); border: 3px solid #020709; box-shadow: 4px 4px 0 #020709; font: 700 18px/1.2 var(--font-title); }
+.lost-play::before { content: ''; position: absolute; left: -10px; bottom: 9px; width: 14px; height: 14px; background: inherit; border: solid #020709; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.lost-play:hover { background: var(--card); }
+@media (max-width: 860px) {
+  .lost { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lost-text { padding-bottom: 20px; }
+  .lost-scene { width: 100%; max-width: 520px; justify-self: center; }
+}
+@media (max-width: 420px) {
+  .lost-play { top: -4%; padding-inline: 10px; font-size: 15px; }
+}
+
 @media (max-width: 700px) {
   .play { min-height: 0; padding: 24px 14px 56px; }
   .console { width: 100%; padding: 12px 14px 26px; border-radius: 22px 22px 46px 22px; box-shadow: inset 0 -8px 0 #e09f1c, 6px 6px 0 #020709; }
